@@ -1,104 +1,203 @@
-# RPCN_A2_PDR — Pedestrian Dead Reckoning：Person 1（数据提取 + A1 标定校正）
+# RPCN A2 – Pedestrian Dead Reckoning: IMU data extraction, calibration and validation (Person 1)
 
-课程：University of Twente，Robotic Perception，Assignment A2（课程仓库 https://github.com/vlehtola/slam-course ，`RPCN_PART_A2/Assignment.md`）。
-本仓库只包含 Person 1 的工作：数据下载、IMU 提取（Docker + ROS）、质量检查、提取一致性验证、A1 标定校正。**没有做** PDR、积分、步态检测、轨迹推算。
+## 1. Project Overview
 
-## 交付给 Person 2 的核心文件
-| 文件 | 内容 |
+Course: University of Twente, Robotic Perception (RPCN), **Assignment A2 – Pedestrian Dead Reckoning**
+([course repository](https://github.com/vlehtola/slam-course), [assignment text](https://github.com/vlehtola/slam-course/blob/main/RPCN_PART_A2/Assignment.md)).
+
+This repository contains the work of **Person 1: IMU data extraction, calibration and validation** for Group 14:
+
+1. raw IMU data extracted from the Group 14 rosbag (Docker + ROS, as required by the course),
+2. the same data corrected with the final A1 calibration parameters,
+3. numerical and unit validation of both files.
+
+**Not done here** (Person 2 / Person 3): orientation, velocity and position integration, trajectory plots, discussion of drift.
+
+## 2. Data Source
+
+| Item | Value |
 |---|---|
-| `data/processed/imu_raw.csv` | 原始 /imu/data 六轴（未做任何修正） |
-| `data/processed/imu_calibrated.csv` | 按 A1 推荐参数校正后的六轴，其余列与原始文件逐字节相同 |
-| `config/calibration.json` | 标定参数、单位、来源、数学定义、限制 |
-| `README.md` | 本文件 |
-另有 `data/processed/imu_raw_docker.csv`（Docker/ROS 提取，与 `imu_raw.csv` 文本逐字节相同，标定脚本的实际输入）。
+| Source | Course-provided SURFdrive share (access link not recorded here), folder `Group 14` |
+| Main bag | `_202611301638.46.bag` (2 113 841 343 B, ROS1 bag v2.0, dynamic walking recording, `/imu/data` first sample at 2026-11-30 15:38:49 UTC) |
+| IMU topic used | `/imu/data` (`sensor_msgs/Imu`, frame `imu_link`) |
+| Samples / duration / rate | 16 367 messages, 163.66 s, nominal 100 Hz (measured mean 100.002 Hz) |
+| Device | Xsens MTi-300 **as stated in the A1 report**. The bag itself contains no IMU serial number or model; the driver in the course image is `xsens_mti_driver` 0.2021.4 (Xsens MTi family). |
+| Other IMU-related topics in the bag | `/imu/acceleration`, `/imu/angular_velocity`, `/imu/mag`, `/imu/time_ref`, `/temperature`, `/filter/quaternion`, `/filter/free_acceleration` (extracted for reference, see `data/processed/Group_14__202611301638.46/`) |
 
-## 数据
-- 来源：课程提供的 SURFdrive 分享链接（链接访问码不在此记录）。组别 Group14（共享里有 `Group 14` 与 `2026ppdgroup14` 两个文件夹，哪个是官方数据尚待课程确认）。
-- 主 bag：`Group 14/_202611301638.46.bag`（2113841343 B，163.7 s，ROS1 bag v2.0），动态行走数据。共享中没有静态标定 bag；A1 的静态标定来自 A1 报告。
-- 原始 bag 不在仓库中（单个 2 GB 以上，超过 GitHub 限制）；校验和见 `docs/SHA256SUMS_raw.txt`，下载脚本 `scripts/download_group14.sh`。
-- 其他 3 个 bag（`2026ppdgroup14/…`）也已用 rosbags 提取在 `data/processed/<bag>/`，不是主数据。
+The share contains two folders that can belong to Group 14 (`Group 14` and `2026ppdgroup14`); which one is official has not been confirmed by the course. `Group 14` was used (its only bag with IMU data is the main bag). The three bags of `2026ppdgroup14` were also extracted but are not used.
+The share contains no static calibration bag; the A1 static calibration comes from the A1 report.
 
-## 提取：已使用 Docker + ROS 完成
-- 课程镜像 `rpcna`（`docker build . -t rpcna`，Dockerfile 来自课程仓库 commit `c06fcec`）：ROS Noetic、rosbag 1.17.4。
-- 在容器内用 ROS `rosbag` Python 接口直接读 bag（不播放，不丢第一/最后一帧），并用课程工具 `rostopic echo -b <bag> -p /imu/data` 对照。命令：`bash scripts/run_docker_extract.sh`。
-- 之前用 Python `rosbags` 库提取了一次（`scripts/extract_imu.py`）。**三者验证完全一致**（`scripts/compare_extractions.py`，`results/docker_vs_rosbags/compare.json`）：
-  - 行数 16367 = 16367 = 16367；第一帧 header stamp 1796053129836304243 ns、最后一帧 1796053293493180140 ns 相同；
-  - 逐行 header stamp、bag 记录时间、seq、frame_id 全部相同，顺序一致；
-  - 六轴数值位级相同（最大绝对差 0.0）；无 NaN、无重复时间戳；`imu_raw.csv` 与 `imu_raw_docker.csv` 文本逐字节相同。
-- 详见 `docs/DOCKER_EXTRACTION.md`。
+**The raw bag is not in this repository**: a single bag is >2 GB, above GitHub's 100 MB file limit, and it is course data. Checksums are in [docs/SHA256SUMS_raw.txt](docs/SHA256SUMS_raw.txt); [scripts/download_group14.sh](scripts/download_group14.sh) re-downloads it.
 
-## CSV 字段
-`imu_raw.csv`、`imu_raw_docker.csv`、`imu_calibrated.csv` 列相同：
-| 列 | 含义 | 单位 |
-|---|---|---|
-| `bag_time_ns` | bag 记录时间（rosbag 记录该消息的主机时间） | ns（整数，Unix epoch） |
-| `header_stamp_ns` | 消息 `header.stamp`（驱动给的采样时间戳） | ns（整数，Unix epoch） |
-| `rel_time_s` | `header_stamp_ns` 减第一条的 header stamp | s |
-| `seq` | 消息 header.seq（连续） | — |
-| `frame_id` | `imu_link` | — |
-| `ax, ay, az` | `linear_acceleration` x/y/z | m/s²（ROS 约定；实测 \|a\|≈9.85，与 m/s² 吻合） |
-| `gx, gy, gz` | `angular_velocity` x/y/z | rad/s（ROS 约定；**未独立验证**） |
-`imu_calibrated.csv` 只有这六列的数值不同。
+## 3. Processing Workflow
 
-## 时间戳（Person 2 积分时务必读）
-- IMU 标称频率 100 Hz（实测平均 100.002 Hz）。
-- 三种时间：
-  1. **header timestamp**（`header_stamp_ns`）：驱动写入的采样时间，是原始采样时间的最佳可用代表。
-  2. **bag recording timestamp**（`bag_time_ns`）：rosbag 记录时的主机时间，比 header 晚 0.35–4.9 ms（均值 0.65 ms，不恒定）。不要把它当采样时间。
-  3. **device time reference**（`/imu/time_ref` 的 `time_ref`，未放进主 CSV；在 `data/processed/Group_14__202611301638.46/imu_time_ref.csv`）：相邻间隔每一个都正好是 10000 µs（16365 个间隔），比 `/imu/data` 少 1 条。**它是传感器真实时钟还是驱动按序号生成的计数，目前无法确认**（驱动在镜像里只有二进制）。
-- 抖动检查结果（`results/docker_vs_rosbags/jitter.json`）：header 间隔均值 9999.8 µs、标准差 488.8 µs、范围 4276–15263 µs；bag 间隔标准差 578.5 µs、范围 4257–15506 µs；seq 连续，没有丢样本。抖动存在于 header 时间戳本身，记录过程又额外增加了一些。抖动的具体来源**无法由现有数据确定**。
-- 积分建议：可用 header timestamp 逐样本计算实际 dt（`np.diff(header_stamp_ns)*1e-9`）；也可用名义 dt=0.01 s。两种选择的差别没有评估，由 Person 2 决定并记录。device time reference 的来源确认之前，不要依赖它。
-
-## A1 标定
-- 来源：`IMU_Calibration_Report_A1_Group14.pdf`，第 1 页 Table 1，`Recommended (mean)` 行；设备 Xsens MTi-300；A1 使用的当地重力 9.81255 m/s²。参数由用户提供，**我们没有重新估计或修改**，也没有 PDF 原文可核对（仅核对了 mm/s²→m/s²、mrad/s→rad/s、ppm→1e-6 的换算）。
-- 参数（x, y, z）：
-
-| | 加速度计 | 陀螺仪 |
-|---|---|---|
-| bias | [−0.0253, 0.0546, 0.0125] m/s² | [−0.00503, −0.00037, −0.00287] rad/s |
-| scale factor error | [156, −582, 58] ppm = [1.56e-4, −5.82e-4, 5.8e-5] | [0, 0, 0] |
-
-- 模型与校正：`measurement = (1 + scale) × true + bias + noise`；逐轴 `calibrated = (raw − bias) / (1 + scale)`（float64）。陀螺 scale 为 0，因此只做 bias 校正。陀螺 scale=0 是因为静态实验无法可靠估计，**不代表真实比例因子误差为零**。加速度计 Z 的 58 ppm 不确定性大，但按 A1 推荐使用。没有使用 placement 敏感性分析的替代参数 [318, −439, 112] ppm。
-- 命令：`python scripts/calibrate_imu.py`（读 `config/calibration.json`，输入 `imu_raw_docker.csv`，输出 `imu_calibrated.csv`）；`python scripts/validate_calibration.py`（验证）。
-- 没有做滤波、插值、重采样、重力补偿、姿态/速度/位置积分。
-
-### 标定验证（`results/calibration/validation.json`）
-- 行数：raw 16367、docker 16367、calibrated 16367；表头、时间戳（header 与 bag）、seq、frame_id、rel_time_s 与原始文件逐字节相同；校正后无 NaN/Inf。
-- 逆运算 `cal×(1+s)+b` 与 raw 的最大绝对误差 1.8e-15（float64 舍入）；随机 5 行逐元素手算一致。
-- 六轴统计（动态全程，16367 个样本）：
-
-| 轴 | raw 均值 | cal 均值 | raw 标准差 | cal 标准差 | raw 最小/最大 | cal 最小/最大 | 校正量均值 | 校正量范围 |
-|---|---|---|---|---|---|---|---|---|
-| ax | −0.07120 | −0.04590 | 0.58901 | 0.58892 | −3.17471 / 2.01513 | −3.14892 / 2.04012 | +0.02531 | 0.02498 … 0.02579 |
-| ay | −0.21525 | −0.27000 | 0.55609 | 0.55641 | −2.60027 / 2.46977 | −2.65642 / 2.41658 | −0.05476 | −0.05615 … −0.05319 |
-| az | 9.81730 | 9.80423 | 0.52261 | 0.52258 | 7.70162 / 12.34859 | 7.68867 / 12.33537 | −0.01307 | −0.01322 … −0.01295 |
-| gx | −0.00499 | 0.00004 | 0.06197 | 0.06197 | −0.27005 / 0.27180 | −0.26502 / 0.27683 | +0.00503 | 恒定 |
-| gy | −0.00022 | 0.00015 | 0.09510 | 0.09510 | −0.36939 / 0.27517 | −0.36902 / 0.27554 | +0.00037 | 恒定 |
-| gz | −0.00289 | −0.00002 | 0.26998 | 0.26998 | −1.52928 / 1.04245 | −1.52641 / 1.04532 | +0.00287 | 恒定 |
-（加速度 m/s²，角速度 rad/s。）校正量相对运动幅度很小；动态数据整体均值变化**不能**用来判断标定是否有效，这里不作此用途。
-- 图：`results/calibration/calibration_compare.png`（六轴前后对比）、`correction_applied.png`（校正量随时间）。
-- 静止段参考（仅供参考，不是有效性证明）：记录末尾一段 5.66 s 静止（启发式判定，见 `scripts/qc_imu.py`）。加速度模长 raw 9.8248 → cal 9.8142 m/s²，与 A1 重力 9.81255 的差 +0.0122 → +0.0017；陀螺均值 raw [−0.0098, −0.0005, −0.0043] → cal [−0.0048, −0.0002, −0.0014] rad/s。只有一段短静止，姿态和温度状态未知，**没有为了让数值符合 g 或 0 而改动任何测量值**。
-
-## 尚未确认的问题与局限
-1. **是否同一台 IMU 未确认**：A1 报告说设备是 Xsens MTi-300，但本 bag 里没有 IMU 序列号或型号（`/diagnostics` 只有 Hokuyo 激光，rosout 无 IMU 信息；Docker 里装的是 Xsens MTi 驱动）。无法确认动态数据和 A1 静态数据来自同一台设备。
-2. **坐标轴和单位未对照确认**：动态数据的轴向（frame `imu_link`）与 A1 静态实验的 X/Y/Z 定义是否一致，没有证据；加速度单位有实测支持（|a|≈9.85），陀螺单位只是 ROS 约定。
-3. 标定参数是用户转录的，未对照 PDF 原文；加速度计 Z scale 估计不确定性大。
-4. device time reference 的来源（真实设备时钟还是驱动计数）未确认；header 抖动来源未确定。
-5. Group14 共享里两个文件夹哪个是官方数据未确认；主数据选的是 `Group 14` 文件夹里唯一含 IMU 的 bag。
-6. 静止段检查仅 1 段、5.66 s，不能验证标定。
-
-## 目录
 ```
-config/calibration.json     标定参数与定义
-data/raw/                   原始 bag（不进 git）
-data/processed/             imu_raw.csv, imu_raw_docker.csv, imu_calibrated.csv, imu_rostopic_echo_p.csv, 各 bag 子目录
-scripts/                    inspect_remote_bag.py, download_group14.sh, extract_imu.py（rosbags）, qc_imu.py,
-                            docker_extract_imu.py + run_docker_extract.sh（Docker/ROS）, compare_extractions.py,
-                            calibrate_imu.py, validate_calibration.py
-results/                    <bag>/qc.json+图；docker_vs_rosbags/；calibration/
-docs/                       DATA_NOTES.md, DOCKER_EXTRACTION.md, docker_*.txt/log, course_*（课程 Docker 文件副本）
+ROS bag ──► Docker/ROS extraction ──► raw IMU CSV ──► quality control ──► A1 bias + scale-factor correction ──► calibrated IMU CSV ──► numerical + unit validation
 ```
 
-## 环境与复现
-- Python 3.14 venv（rosbags 0.11.11、numpy、pandas、matplotlib；`python3 -m venv .venv && .venv/bin/pip install rosbags numpy pandas matplotlib`）；Docker 29.1.3，镜像 `rpcna`。
-- 复现顺序：下载 → `bash scripts/run_docker_extract.sh` → `python scripts/compare_extractions.py` → `python scripts/calibrate_imu.py` → `python scripts/validate_calibration.py`。脚本在项目根目录运行。
+* **Extraction (course-conform):** image `rpcna` built from the course `Dockerfile` (ROS Noetic, rosbag 1.17.4). Inside the container the bag is read directly with the ROS `rosbag` API (no playback, so no first/last message can be lost to subscriber start-up order); `rostopic echo -b … -p /imu/data` is used as a second cross-check. Header time stamp and bag recording time are stored separately.
+* **Cross-check:** an independent extraction with the Python `rosbags` library gives **identical** output (see Section 6).
+* **Quality control:** sampling, gaps, duplicates, statistics, static phases ([docs/DATA_NOTES.md](docs/DATA_NOTES.md), `results/*/qc.json`).
+* **Calibration:** A1 parameters applied per axis (Section 4); no filtering, interpolation, resampling, gravity removal or integration.
+
+## 4. Calibration Method
+
+Parameters: A1 report of Group 14 (`IMU_Calibration_Report_A1_Group14.pdf`), Table 1, row *Recommended (mean)*, device Xsens MTi-300, local gravity used in A1: 9.81255 m/s². They were taken over as given and were not re-estimated. (The PDF itself was not available on the server; only the unit conversions were re-checked.)
+
+| Parameter | x | y | z | Report unit | SI value |
+|---|---|---|---|---|---|
+| Accelerometer bias | −25.3 | 54.6 | 12.5 | mm/s² | −0.0253, 0.0546, 0.0125 m/s² |
+| Accelerometer scale-factor error | 156 | −582 | 58 | ppm | 1.56e-4, −5.82e-4, 5.8e-5 |
+| Gyroscope bias | −5.03 | −0.37 | −2.87 | mrad/s | −0.00503, −0.00037, −0.00287 rad/s |
+| Gyroscope scale-factor error | 0 | 0 | 0 | – | 0 |
+
+Machine-readable: [config/calibration.json](config/calibration.json).
+
+Error model and correction (per axis, float64):
+
+```
+measurement = (1 + scale) · true + bias + noise
+calibrated  = (raw − bias) / (1 + scale)
+```
+
+* The gyroscope scale factor is 0 because the static A1 experiment **cannot estimate it reliably**, not because the true scale-factor error is zero. The gyroscope therefore receives a bias correction only.
+* The accelerometer Z scale factor (58 ppm) has a large estimation uncertainty in A1 but is the A1 recommendation and is used as is. The alternative from the placement-model sensitivity analysis ([318, −439, 112] ppm) is **not** used.
+
+## 5. Data Format and Units
+
+Columns (identical in `imu_raw.csv`, `imu_raw_docker.csv`, `imu_calibrated.csv`; one row per `/imu/data` message, 16 367 rows):
+
+| Column | Meaning | Unit |
+|---|---|---|
+| `bag_time_ns` | bag recording time of the message | integer ns, Unix epoch |
+| `header_stamp_ns` | `header.stamp` of the message | integer ns, Unix epoch |
+| `rel_time_s` | `header_stamp_ns` minus the first header stamp | s |
+| `seq` | `header.seq` (contiguous) | – |
+| `frame_id` | `imu_link` | – |
+| `ax, ay, az` | `linear_acceleration` | m/s² |
+| `gx, gy, gz` | `angular_velocity` | rad/s |
+
+* **Acceleration is specific force and includes gravity** (static ‖a‖ ≈ 9.82 m/s², +Z ≈ +g). It is *not* gravity-free motion acceleration.
+* **Angular velocity is in rad/s**: ROS message definition + Xsens driver/SDK source (no deg→rad conversion, SDK declares rad/s) + agreement with the device's own orientation output (see Section 6). There is **no external physical reference** (e.g. turntable) – see Limitations.
+* Values are stored with `repr()` (exact float64 round trip). `imu_calibrated.csv` differs from `imu_raw.csv` only in the six measurement columns.
+
+**Three different times**
+
+| Time | Where | What it is |
+|---|---|---|
+| header timestamp | `header_stamp_ns` | Written by the driver as the **host time at which the packet arrived** (`ros::Time::now()` in the XDA callback, `xdacallback.cpp:68`, driver source tag 0.2021.4; this assumes the binary in the image was built from that tag). Not the sensor's sample time. |
+| bag recording timestamp | `bag_time_ns` | Time at which `rosbag record` stored the message; 0.35–4.9 ms (mean 0.65 ms) after the header stamp, not constant. Not a sampling time. |
+| device time reference | `/imu/time_ref` (not in the main CSVs; `data/processed/Group_14__202611301638.46/imu_time_ref.csv`) | `sampleTimeFine` of the device clock (10 kHz counter). Every one of its 16 365 intervals is exactly 10 000 µs. It has 1 message fewer than `/imu/data` (16 366). |
+
+**Timestamp jitter (measured, `results/docker_vs_rosbags/jitter.json`):** header interval mean 9999.8 µs, std 488.8 µs, range 4276–15263 µs; bag-time interval std 578.5 µs, range 4257–15506 µs; `seq` has no gaps, so no samples were lost. Together with the driver source this indicates that the jitter is host-side receive-time jitter, while the device samples regularly at 100 Hz. **Consequence for integration:** a per-sample dt from `np.diff(header_stamp_ns)*1e-9` contains this host jitter; the nominal dt = 0.01 s matches the device clock. Which choice is better for the trajectory was **not evaluated** here – Person 2 should pick one, state it, and keep it identical for raw and calibrated runs. The "device clock" interpretation of `time_ref` rests on the driver source and is not independently verified on the hardware.
+
+## 6. Validation Results
+
+All numbers come from the scripts listed in Section 9 and were produced by actually running them.
+
+| Check | Result | Where |
+|---|---|---|
+| Docker/ROS vs Python `rosbags` vs `rostopic echo -b -p` | **Identical**: 16 367 rows each; first/last header stamps 1796053129836304243 / 1796053293493180140 ns; bag times, `seq`, `frame_id` equal in every row; six axes bit-identical (max abs diff 0.0); `imu_raw.csv` and `imu_raw_docker.csv` byte-identical text | [results/docker_vs_rosbags/compare.json](results/docker_vs_rosbags/compare.json), [docs/DOCKER_EXTRACTION.md](docs/DOCKER_EXTRACTION.md) |
+| Data quality (main bag) | no NaN, no duplicate or non-monotonic stamps, no `seq` gaps; ‖a‖ mean 9.854 m/s²; last 5.66 s static, no static start | [results/Group_14__202611301638.46/qc.json](results/Group_14__202611301638.46/qc.json) |
+| Calibrated CSV, full row-by-row forward check | **PASS** (all 16 367 rows × 6 axes within 1e-10 abs + 1e-12 rel; max abs error 0 for all axes, i.e. the file equals the independently recomputed values exactly) | [results/calibration_validation/validation_report.md](results/calibration_validation/validation_report.md) |
+| Inverse reconstruction (cal·(1+s)+b vs raw) | **PASS**; max abs error: ax 1.1e-16, ay 2.2e-16, az 1.8e-15, gx 1.4e-17, gy 1.4e-17, gz 2.8e-17; RMSE ≤ 1.4e-17 | same report |
+| Structure | **PASS**: identical row count, columns, order, `bag_time_ns`, `header_stamp_ns`, `rel_time_s`, `seq`, `frame_id`; integer-ns stamps; strictly increasing | same report |
+| Validator self-test | **PASS**: deliberately wrong calibrations (wrong sign, 1 ppm off, 1 µrad/s off, no calibration) are all flagged | same report |
+| Gyro unit | rad/s supported: integrating raw gyro as rad/s reproduces the device-orientation rotation (3 s windows: slope **0.9995**, median residual 0.017 rad; 8 turn segments: integrated angle within 1.3 % of the quaternion angle, residual rotation ≤ 0.033 rad); as deg/s the slope would be 0.0174 | [results/unit_validation/unit_validation_report.md](results/unit_validation/unit_validation_report.md) |
+| Accelerometer unit/content | m/s², specific force: static ‖a‖ = 9.8248 (raw) / 9.8142 (calibrated) vs g = 9.81255 m/s²; ratio to g 1.0012 | same report |
+
+Effect of the calibration: corrections are +0.0253 / −0.0548 / −0.0131 m/s² (ax/ay/az mean) and +0.00503 / +0.00037 / +0.00287 rad/s (gx/gy/gz); standard deviations change in the 4th–5th digit ([plot](results/calibration_validation/calibration_compare.png)). Raw–vs–calibrated differences in whole-recording means do **not** show that the calibration is valid, and the one 5.66 s static window cannot show it either.
+
+## 7. Repository Structure
+
+```
+README.md
+config/
+  calibration.json                       A1 parameters, units, source, model, caveats
+data/processed/
+  imu_raw.csv                            raw /imu/data six axes (Python rosbags extraction)
+  imu_raw_docker.csv                     same, extracted in Docker/ROS (calibration input)
+  imu_calibrated.csv                     A1-calibrated six axes
+  imu_rostopic_echo_p.csv                `rostopic echo -b -p /imu/data` output (cross-check)
+  Group_14__202611301638.46/             all extracted IMU-related topics of the main bag (+ topic_summary.json)
+  2026ppdgroup14__*/                     same for the three bags of the other Group-14 folder (not used)
+scripts/
+  inspect_remote_bag.py, download_group14.sh      peek at / download bags
+  extract_imu.py                                  Python rosbags extraction
+  docker_extract_imu.py, run_docker_extract.sh    Docker + ROS extraction (+ rostopic echo)
+  qc_imu.py                                       quality control + raw plots
+  compare_extractions.py                          Docker vs rosbags vs rostopic, jitter analysis
+  calibrate_imu.py                                applies the A1 calibration
+  validate_calibration.py                         independent row-by-row validation of the calibration
+  validate_units.py                               gyro/accel unit validation
+results/
+  Group_14__202611301638.46/, 2026ppdgroup14__*/  qc.json, imu_raw_overview.png
+  docker_vs_rosbags/                              compare.json, jitter.json, jitter_header_vs_bag.png
+  calibration_validation/                         validation.json, validation_report.md, calibration_compare.png, correction_applied.png
+  unit_validation/                                unit_validation_report.md, unit_validation.json, driver_source_evidence.md, gyro_unit_hypotheses.png
+docs/
+  DOCKER_EXTRACTION.md, DATA_NOTES.md             detailed notes (Chinese)
+  docker_build.log, docker_env.txt, docker_rosbag_info.txt, course_Dockerfile.txt, course_run_docker.sh.txt, ros_sensor_msgs_Imu_definition.txt, SHA256SUMS_raw.txt
+```
+
+Key links: [raw CSV](data/processed/imu_raw.csv) · [calibrated CSV](data/processed/imu_calibrated.csv) · [calibration config](config/calibration.json) · [calibration validation](results/calibration_validation/validation_report.md) · [unit validation](results/unit_validation/unit_validation_report.md) · [Docker extraction notes](docs/DOCKER_EXTRACTION.md) · [data notes](docs/DATA_NOTES.md) · [jitter figure](results/docker_vs_rosbags/jitter_header_vs_bag.png).
+
+## 8. Handover to Person 2
+
+For the PDR experiments you only need these two files (same repository, [GitHub "raw" download links](https://github.com/zz207207/RPCN_A2_PDR/raw/main/data/processed/imu_raw.csv)):
+
+* [`data/processed/imu_raw.csv`](https://github.com/zz207207/RPCN_A2_PDR/raw/main/data/processed/imu_raw.csv)
+* [`data/processed/imu_calibrated.csv`](https://github.com/zz207207/RPCN_A2_PDR/raw/main/data/processed/imu_calibrated.csv)
+* (parameters for reference: [`config/calibration.json`](config/calibration.json))
+
+The two CSVs have the same columns, the same 16 367 rows in the same order and the same timestamps; **only the six measurement columns differ** (raw vs A1-corrected). This was verified row by row.
+
+Please note:
+
+* **Do not apply bias or scale-factor correction again** to `imu_calibrated.csv`. Use `imu_raw.csv` for the "without calibration" comparison.
+* The accelerometer output is **specific force including gravity**, not motion acceleration in the navigation frame. Gravity and orientation have to be handled explicitly before any double integration.
+* Use **exactly the same integration algorithm, initial conditions and time handling** for the raw and the calibrated run, otherwise the comparison measures the algorithm, not the calibration.
+* Choose dt deliberately: per-sample `np.diff(header_stamp_ns)*1e-9` (contains host-side jitter, 4.3–15.3 ms) or the nominal 0.01 s (matches the device clock); see Section 5. Do not use `bag_time_ns` as sampling time.
+* With the constant-velocity 2-D approach suggested in the assignment (v = (1, 0)), the position depends on the integrated heading, i.e. on the **gyroscope**. The accelerometer calibration then does not directly influence the position.
+* The A1 gyroscope scale factor was not estimated (set to 0), so only a bias correction is applied to the gyro.
+
+## 9. Reproducibility
+
+Requirements: Docker (user in the `docker` group), Python 3 with a venv (tested with 3.14), ~8 GB disk for the 4 bags used.
+Run all commands from the repository root; the raw bag must be at `data/raw/Group_14/_202611301638.46.bag`.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install rosbags numpy pandas matplotlib
+
+# 0) download the bags (needs the course share token) and verify with docs/SHA256SUMS_raw.txt
+SHARE_TOKEN=<token> bash scripts/download_group14.sh
+
+# 1) build the course image, then Docker + ROS extraction -> data/processed/imu_raw_docker.csv, imu_rostopic_echo_p.csv
+git clone https://github.com/vlehtola/slam-course.git && (cd slam-course/RPCN_PART_A2 && docker build . -t rpcna)
+bash scripts/run_docker_extract.sh
+
+# 2) Python rosbags extraction (cross-check) -> data/processed/imu_raw.csv
+.venv/bin/python scripts/extract_imu.py data/raw/Group_14/_202611301638.46.bag data/processed/Group_14__202611301638.46
+cp data/processed/Group_14__202611301638.46/imu_raw.csv data/processed/imu_raw.csv
+.venv/bin/python scripts/qc_imu.py data/processed/Group_14__202611301638.46 results/Group_14__202611301638.46
+
+# 3) consistency + jitter
+.venv/bin/python scripts/compare_extractions.py
+
+# 4) calibration and validation
+.venv/bin/python scripts/calibrate_imu.py            # -> data/processed/imu_calibrated.csv
+.venv/bin/python scripts/validate_calibration.py     # exit code 1 if any check fails
+.venv/bin/python scripts/validate_units.py           # gyro/accel unit check
+```
+
+`validate_units.py` additionally reads the reference topics extracted by step 2. The driver-source part of the unit validation was done by reading `https://github.com/nobleo/xsens_mti_driver` at tag `0.2021.4` (excerpts in `results/unit_validation/driver_source_evidence.md`).
+
+## 10. Limitations
+
+* **Same physical IMU not confirmed.** The A1 report names an Xsens MTi-300; the A2 bag has no IMU serial number or model (`/diagnostics` only lists Hokuyo lasers). Axis definitions of the A1 static experiment versus `imu_link` were not cross-checked.
+* **Gyroscope scale factor** could not be estimated reliably by the static A1 experiment and is set to 0; the gyroscope is only bias-corrected.
+* **Calibration parameters** were transcribed from the A1 report (PDF not available on the server). The accelerometer Z scale factor has a large uncertainty.
+* **Static calibration does not prove dynamic accuracy.** Row-by-row validation shows that the file contains exactly the A1 correction; it does not show that trajectory accuracy improves. The single static window (last 5.66 s, orientation/temperature unknown) is informational only.
+* **Unit validation has no truly independent reference.** The gyro unit is supported by driver source, SDK header and consistency with the *device's own* orientation output (not external ground truth); no turntable or measured turn angle. The Xsens official documentation was not consulted, and the installed driver binary was not verified against the source tag. The residual (~1.7 %) does not allow any statement about the gyro scale factor.
+* **Time reference:** the statements that `header.stamp` is host receive time and `time_ref` the device clock come from the driver source (tag 0.2021.4), not from experiments on the hardware. Which dt is best for integration is not evaluated.
+* **Data folder:** which of `Group 14` / `2026ppdgroup14` is the official Group-14 data is not confirmed by the course.

@@ -1,0 +1,347 @@
+{
+ "forward_calibration_error": {
+  "ax": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  },
+  "ay": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  },
+  "az": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  },
+  "gx": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  },
+  "gy": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  },
+  "gz": {
+   "max_abs_error": 0.0,
+   "mean_abs_error": 0.0,
+   "rmse": 0.0,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 0,
+   "worst_csv_line": 2,
+   "worst_header_stamp_ns": 1796053129836304243,
+   "worst_seq": 170
+  }
+ },
+ "inverse_reconstruction_error": {
+  "ax": {
+   "max_abs_error": 1.1102230246251565e-16,
+   "mean_abs_error": 8.550235311765869e-19,
+   "rmse": 6.487011218260841e-18,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 814,
+   "worst_csv_line": 816,
+   "worst_header_stamp_ns": 1796053137975042902,
+   "worst_seq": 984
+  },
+  "ay": {
+   "max_abs_error": 2.220446049250313e-16,
+   "mean_abs_error": 2.7940115874204713e-18,
+   "rmse": 1.2717201142808092e-17,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 14957,
+   "worst_csv_line": 14959,
+   "worst_header_stamp_ns": 1796053279403214812,
+   "worst_seq": 15127
+  },
+  "az": {
+   "max_abs_error": 1.7763568394002505e-15,
+   "mean_abs_error": 1.0853283065926867e-19,
+   "rmse": 1.388499319557129e-17,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 3421,
+   "worst_csv_line": 3423,
+   "worst_header_stamp_ns": 1796053164045353051,
+   "worst_seq": 3591
+  },
+  "gx": {
+   "max_abs_error": 1.3877787807814457e-17,
+   "mean_abs_error": 1.8702510246469032e-18,
+   "rmse": 4.957309893996294e-18,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 188,
+   "worst_csv_line": 190,
+   "worst_header_stamp_ns": 1796053131716199330,
+   "worst_seq": 358
+  },
+  "gy": {
+   "max_abs_error": 1.3877787807814457e-17,
+   "mean_abs_error": 1.4916464141075803e-20,
+   "rmse": 3.066288485487442e-19,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 3081,
+   "worst_csv_line": 3083,
+   "worst_header_stamp_ns": 1796053160645491221,
+   "worst_seq": 3251
+  },
+  "gz": {
+   "max_abs_error": 2.7755575615628914e-17,
+   "mean_abs_error": 1.2728720724775142e-19,
+   "rmse": 1.097603703693435e-18,
+   "n_over_tolerance": 0,
+   "worst_row_index_0based": 2567,
+   "worst_csv_line": 2569,
+   "worst_header_stamp_ns": 1796053155504832290,
+   "worst_seq": 2737
+  }
+ },
+ "negative_control_rows*axes_over_tolerance": {
+  "wrong sign of ax bias": 16367,
+  "ay scale off by 1 ppm": 16365,
+  "gz bias off by 1e-6 rad/s": 16367,
+  "uncalibrated (raw) data": 98202
+ },
+ "summary": {
+  "ax": {
+   "raw": {
+    "mean": -0.07120390451501492,
+    "std": 0.5890105245754225,
+    "min": -3.174710750579834,
+    "max": 2.015134334564209
+   },
+   "calibrated": {
+    "mean": -0.04589674462285375,
+    "std": 0.5889186532655131,
+    "min": -3.1489195191348487,
+    "max": 2.040116076456282
+   },
+   "correction_cal_minus_raw": {
+    "mean": 0.02530715989216117,
+    "std": 9.187130990944983e-05,
+    "min": 0.02498174189207303,
+    "max": 0.025791231444985296
+   }
+  },
+  "ay": {
+   "raw": {
+    "mean": -0.21524672189026137,
+    "std": 0.5560899021968602,
+    "min": -2.6002743244171147,
+    "max": 2.4697694778442383
+   },
+   "calibrated": {
+    "mean": -0.27000386413919036,
+    "std": 0.5564137349906247,
+    "min": -2.656420361067256,
+    "max": 2.416575925032607
+   },
+   "correction_cal_minus_raw": {
+    "mean": -0.054757142248929,
+    "std": 0.0003238327937645276,
+    "min": -0.05614603665014117,
+    "max": -0.053193552811631406
+   }
+  },
+  "az": {
+   "raw": {
+    "mean": 9.817302527916834,
+    "std": 0.5226087632028953,
+    "min": 7.701615333557129,
+    "max": 12.34858512878418
+   },
+   "calibrated": {
+    "mean": 9.80423388235166,
+    "std": 0.5225784536525835,
+    "min": 7.688669390732467,
+    "max": 12.335369677342896
+   },
+   "correction_cal_minus_raw": {
+    "mean": -0.01306864556517463,
+    "std": 3.030955031179901e-05,
+    "min": -0.013215451441283221,
+    "max": -0.012945942824662104
+   }
+  },
+  "gx": {
+   "raw": {
+    "mean": -0.00499218129684259,
+    "std": 0.0619717286563367,
+    "min": -0.270054966211319,
+    "max": 0.27180445194244385
+   },
+   "calibrated": {
+    "mean": 3.781870315741039e-05,
+    "std": 0.0619717286563367,
+    "min": -0.26502496621131905,
+    "max": 0.2768344519424438
+   },
+   "correction_cal_minus_raw": {
+    "mean": 0.00503,
+    "std": 3.842304148995023e-18,
+    "min": 0.005029999999999979,
+    "max": 0.005030000000000007
+   }
+  },
+  "gy": {
+   "raw": {
+    "mean": -0.00022223267365190024,
+    "std": 0.09509790732780418,
+    "min": -0.36938765645027166,
+    "max": 0.2751668691635132
+   },
+   "calibrated": {
+    "mean": 0.0001477673263481002,
+    "std": 0.09509790732780418,
+    "min": -0.3690176564502717,
+    "max": 0.27553686916351317
+   },
+   "correction_cal_minus_raw": {
+    "mean": 0.00037000000000000043,
+    "std": 5.162790912008689e-18,
+    "min": 0.00036999999999998145,
+    "max": 0.0003700000000000092
+   }
+  },
+  "gz": {
+   "raw": {
+    "mean": -0.0028905102557614843,
+    "std": 0.2699784283010143,
+    "min": -1.5292809009552002,
+    "max": 1.0424458980560303
+   },
+   "calibrated": {
+    "mean": -2.0510255761481186e-05,
+    "std": 0.2699784283010143,
+    "min": -1.5264109009552003,
+    "max": 1.0453158980560302
+   },
+   "correction_cal_minus_raw": {
+    "mean": 0.0028700000000000028,
+    "std": 1.4511338128376587e-17,
+    "min": 0.002869999999999928,
+    "max": 0.002870000000000039
+   }
+  }
+ },
+ "n_rows": 16367,
+ "tolerance": {
+  "atol": 1e-10,
+  "rtol": 1e-12
+ },
+ "checks": [
+  {
+   "check": "row counts equal (raw, docker, calibrated)",
+   "result": "PASS",
+   "detail": "16367, 16367, 16367"
+  },
+  {
+   "check": "column names identical in the three CSVs",
+   "result": "PASS",
+   "detail": "bag_time_ns,header_stamp_ns,rel_time_s,seq,frame_id,ax,ay,az,gx,gy,gz"
+  },
+  {
+   "check": "imu_raw.csv and imu_raw_docker.csv identical (text, every cell)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "non-measurement columns (bag_time_ns, header_stamp_ns, rel_time_s, seq, frame_id) identical row by row, same order",
+   "result": "PASS",
+   "detail": "differing rows: 0"
+  },
+  {
+   "check": "timestamps are plain integer nanosecond strings",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "header_stamp_ns strictly increasing (no duplicates, monotonic)",
+   "result": "PASS",
+   "detail": "duplicates=0"
+  },
+  {
+   "check": "bag_time_ns strictly increasing",
+   "result": "PASS",
+   "detail": "duplicates=0"
+  },
+  {
+   "check": "seq contiguous",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "rel_time_s == (header_stamp_ns - first)*1e-9 within 1e-9 s",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "frame_id constant",
+   "result": "PASS",
+   "detail": "imu_link"
+  },
+  {
+   "check": "no NaN/Inf/empty in raw or calibrated measurements",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "parameters typed here equal config/calibration.json",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "forward: all 6 axes, all rows within atol 1e-10 + rtol 1e-12*|expected|",
+   "result": "PASS",
+   "detail": "max abs error over all axes = 0.000e+00"
+  },
+  {
+   "check": "gyro: (raw-b)/1.0 identical to raw-b for every row",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "inverse: cal*(1+s)+b reproduces raw within tolerance (all rows, all axes)",
+   "result": "PASS",
+   "detail": "max abs error = 1.776e-15"
+  },
+  {
+   "check": "calibrated CSV text round-trips float64 exactly (repr precision)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "self-test: validator flags every deliberately wrong calibration (count > 0)",
+   "result": "PASS",
+   "detail": "{'wrong sign of ax bias': 16367, 'ay scale off by 1 ppm': 16365, 'gz bias off by 1e-6 rad/s': 16367, 'uncalibrated (raw) data': 98202}"
+  }
+ ],
+ "overall": "PASS"
+}

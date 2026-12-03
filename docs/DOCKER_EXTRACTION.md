@@ -71,3 +71,9 @@ python scripts/compare_extractions.py      # 逐行对比 + 抖动分析
 - 实测：主 bag 加速度模长均值 9.854 m/s²（若单位是 g 应约 1），与 m/s² 一致。
 - 陀螺仪：没有独立验证。镜像里的驱动是二进制，里面没有单位字符串；要靠已知转角验证就必须积分，本阶段按要求不做。陀螺单位目前只能说"按 ROS 消息约定为 rad/s"（未实测）。
 - 所有 CSV 都是原始测量值，没有滤波、重采样、插值、标定、重力补偿或积分。
+
+## 补充（2026-12-03，读驱动源码后）
+读了 Xsens 驱动源码（tag 0.2021.4，详见 `results/unit_validation/unit_validation_report.md`）后，上面"不能确定的"两点有了源码证据（前提：镜像里的二进制由该 tag 编译，这是假设，未验证）：
+- `header.stamp` 是驱动回调里取的主机时间 `ros::Time::now()`（`src/xdacallback.cpp:68`），**不是设备采样时间**。因此 header 间隔的抖动来自主机接收时刻（USB/XDA 线程调度），不是传感器采样不均匀。
+- `/imu/time_ref` 的 `time_ref` 来自设备的 `sampleTimeFine`（`timereferencepublisher.h:59`，10 kHz 计数），是设备时钟，不是驱动按序号生成的；它每个间隔恰为 10 ms，说明设备按 100 Hz 均匀采样。
+- 对积分的含义：名义 dt=0.01 s 比 header 逐样本 dt 更接近真实采样间隔（header 间隔包含主机抖动）。两种选择的影响没有在本阶段评估。

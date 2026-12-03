@@ -1,5 +1,8 @@
 # 数据说明与实验记录（RPCN A2 PDR，Group14）
 
+> 注意：本文件写于最初的提取阶段。其中"Docker 存在但未使用""陀螺单位未独立验证""抖动来源不明"等表述已过时，请以 `README.md`、`docs/DOCKER_EXTRACTION.md`、`results/unit_validation/` 为准。
+
+
 ## 数据来源
 - 共享链接（SURFdrive 公共分享，课程提供）：`课程提供的 SURFdrive 分享链接（未在此记录）`，内含 README（"RPCN 2026-2027 assignment bag data"）和各组文件夹，每组 3 个 bag（2–4.5 GB）。
 - Group14 对应**两个**文件夹：`Group 14`（采集于 2026-11-30 16:28–17:03）和 `2026ppdgroup14`（2026-11-30 14:28–14:36）。哪个才是本组"官方"数据，链接里没有说明（假设：两个都是本组数据，采集时间不同）。
