@@ -1,0 +1,68 @@
+{
+ "bag": "_202611301428.10.bag",
+ "all_topics": {
+  "/rosout": "rosgraph_msgs/msg/Log",
+  "/imu/data": "sensor_msgs/msg/Imu",
+  "/filter/quaternion": "geometry_msgs/msg/QuaternionStamped",
+  "/imu/acceleration": "geometry_msgs/msg/Vector3Stamped",
+  "/imu/angular_velocity": "geometry_msgs/msg/Vector3Stamped",
+  "/imu/mag": "geometry_msgs/msg/Vector3Stamped",
+  "/temperature": "sensor_msgs/msg/Temperature",
+  "/imu/time_ref": "sensor_msgs/msg/TimeReference",
+  "/tf_static": "tf2_msgs/msg/TFMessage",
+  "/filter/free_acceleration": "geometry_msgs/msg/Vector3Stamped",
+  "/rosout_agg": "rosgraph_msgs/msg/Log",
+  "/usb_cam_external/image_raw/theora/parameter_descriptions": "dynamic_reconfigure/msg/ConfigDescription",
+  "/usb_cam_external/image_raw/theora/parameter_updates": "dynamic_reconfigure/msg/Config",
+  "/usb_cam_external/image_raw/theora": "theora_image_transport/msg/Packet",
+  "/usb_cam_external/image_raw": "sensor_msgs/msg/Image",
+  "/usb_cam_external/camera_info": "sensor_msgs/msg/CameraInfo",
+  "/diagnostics": "diagnostic_msgs/msg/DiagnosticArray",
+  "/scan2": "sensor_msgs/msg/LaserScan",
+  "/scan0": "sensor_msgs/msg/LaserScan",
+  "/scan1": "sensor_msgs/msg/LaserScan",
+  "/hokuyo2/parameter_descriptions": "dynamic_reconfigure/msg/ConfigDescription",
+  "/hokuyo0/parameter_descriptions": "dynamic_reconfigure/msg/ConfigDescription",
+  "/hokuyo0/parameter_updates": "dynamic_reconfigure/msg/Config",
+  "/hokuyo1/parameter_updates": "dynamic_reconfigure/msg/Config",
+  "/hokuyo1/parameter_descriptions": "dynamic_reconfigure/msg/ConfigDescription",
+  "/hokuyo2/parameter_updates": "dynamic_reconfigure/msg/Config"
+ },
+ "extracted_counts": {
+  "/filter/quaternion": 13753,
+  "/imu/data": 13753,
+  "/imu/acceleration": 13753,
+  "/imu/angular_velocity": 13753,
+  "/imu/mag": 13753,
+  "/temperature": 13753,
+  "/imu/time_ref": 13753,
+  "/filter/free_acceleration": 13750
+ },
+ "frame_ids": {
+  "/filter/quaternion": [
+   "imu_link"
+  ],
+  "/imu/data": [
+   "imu_link"
+  ],
+  "/imu/acceleration": [
+   "imu_link"
+  ],
+  "/imu/angular_velocity": [
+   "imu_link"
+  ],
+  "/imu/mag": [
+   "imu_link"
+  ],
+  "/temperature": [
+   "imu_link"
+  ],
+  "/imu/time_ref": [
+   ""
+  ],
+  "/filter/free_acceleration": [
+   "imu_link"
+  ]
+ },
+ "rel_time_origin": "first header stamp of each topic"
+}
