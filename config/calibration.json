@@ -1,0 +1,38 @@
+{
+  "source": {
+    "document": "IMU_Calibration_Report_A1_Group14.pdf (Group14, exercise A1)",
+    "location": "page 1, Table 1, row 'Recommended (mean)'",
+    "device_stated_in_A1_report": "Xsens MTi-300",
+    "local_gravity_used_in_A1_m_s2": 9.81255,
+    "note": "Parameters copied as given by the user from the A1 report; not re-estimated or modified. The PDF itself was not available on the server, so the transcription was not independently checked against the PDF."
+  },
+  "original_report_units": {
+    "accelerometer_bias_mm_s2": [-25.3, 54.6, 12.5],
+    "accelerometer_scale_factor_error_ppm": [156, -582, 58],
+    "gyroscope_bias_mrad_s": [-5.03, -0.37, -2.87],
+    "gyroscope_scale_factor_error": [0, 0, 0]
+  },
+  "si_parameters": {
+    "acc_bias_m_s2": [-0.0253, 0.0546, 0.0125],
+    "acc_scale": [0.000156, -0.000582, 0.000058],
+    "gyro_bias_rad_s": [-0.00503, -0.00037, -0.00287],
+    "gyro_scale": [0.0, 0.0, 0.0],
+    "axis_order": ["x", "y", "z"],
+    "scale_is_dimensionless": "scale = ppm * 1e-6"
+  },
+  "model": {
+    "measurement": "measurement = (1 + scale_factor_error) * true_value + bias + noise",
+    "correction": "calibrated = (raw - bias) / (1 + scale)   (per axis, float64)",
+    "applied_to": ["ax", "ay", "az", "gx", "gy", "gz"],
+    "inverse_check": "raw ?= calibrated * (1 + scale) + bias"
+  },
+  "caveats": [
+    "Gyroscope scale factor is set to 0 because the static experiment cannot estimate it reliably, NOT because the true scale-factor error is zero; the gyroscope is bias-corrected only.",
+    "Accelerometer Z scale factor (58 ppm) has a large estimation uncertainty in A1 but is the A1 recommendation and is used as is.",
+    "The placement-model sensitivity alternative [318, -439, 112] ppm is deliberately NOT used.",
+    "Not confirmed: that the dynamic bag and the A1 static data come from the same physical IMU (no serial number or IMU model in the bag).",
+    "Raw dynamic data units are ROS convention (m/s^2, rad/s); gyro unit was not independently verified."
+  ],
+  "input_csv": "data/processed/imu_raw_docker.csv",
+  "output_csv": "data/processed/imu_calibrated.csv"
+}
