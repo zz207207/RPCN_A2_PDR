@@ -1,0 +1,52 @@
+{
+ "dt_header_us": {
+  "mean": 9999.809110167422,
+  "std": 488.8450350817341,
+  "min": 4276.284,
+  "p1": 9546.81505,
+  "median": 9819.527,
+  "p99": 11032.684350000001,
+  "max": 15263.4
+ },
+ "dt_bag_us": {
+  "mean": 9999.816942441648,
+  "std": 578.4930699412946,
+  "min": 4256.532,
+  "p1": 8758.782949999999,
+  "median": 9844.286,
+  "p99": 11353.671300000002,
+  "max": 15505.931
+ },
+ "bag_minus_header_latency_us": {
+  "mean": 648.2164218244028,
+  "std": 195.9843098916663,
+  "min": 351.38100000000003,
+  "p1": 436.92772,
+  "median": 625.946,
+  "p99": 1402.143480000002,
+  "max": 4936.903
+ },
+ "corr_dt_header_vs_dt_bag": 0.877327944141345,
+ "std_of_dt_difference_header_minus_bag_us": 278.2417683261058,
+ "dt_header_frac_outside_9_11ms": 0.019491628986924112,
+ "dt_bag_frac_outside_9_11ms": 0.061224489795918366,
+ "lag1_autocorr_of_dt_header_dev": -0.33044266880554896,
+ "device_time_ref_dt_us": {
+  "mean": 10000.0,
+  "std": 0.0,
+  "min": 10000.0,
+  "p1": 10000.0,
+  "median": 10000.0,
+  "p99": 10000.0,
+  "max": 10000.0
+ },
+ "device_time_ref_unique_dt_us": {
+  "10000.0": 16365
+ },
+ "device_time_ref_n": 16366,
+ "imu_data_msgs_without_matching_time_ref_header": 1,
+ "time_ref_msgs": 16366,
+ "seq_contiguous_imu_data": true,
+ "header_minus_device_clock_drift_us_total": -2804.911,
+ "header_minus_device_clock_residual_std_us_after_linear_fit": 458.18978913330267
+}

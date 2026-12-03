@@ -1,0 +1,48 @@
+path:        /bags/_202611301638.46.bag
+version:     2.0
+duration:    2:43s (163s)
+start:       Nov 30 2026 15:38:49.74 (1796053129.74)
+end:         Nov 30 2026 15:41:33.49 (1796053293.49)
+size:        2.0 GB
+messages:    149264
+compression: none [707/707 chunks]
+types:       diagnostic_msgs/DiagnosticArray       [60810da900de1dd6ddd437c3503511da]
+             dynamic_reconfigure/Config            [958f16a05573709014982821e6822580]
+             dynamic_reconfigure/ConfigDescription [757ce9d44ba8ddd801bb30bc456f946f]
+             geometry_msgs/QuaternionStamped       [e57f1e547e0e1fd13504588ffc8334e2]
+             geometry_msgs/Vector3Stamped          [7b324c7325e683bf02a9b14b01090ec7]
+             rosgraph_msgs/Log                     [acffd30cd6b6de30f120938c17c593fb]
+             sensor_msgs/CameraInfo                [c9a58c1b0b154e0e6da7578cb991d214]
+             sensor_msgs/Image                     [060021388200f6f0f447d0fcd9c64743]
+             sensor_msgs/Imu                       [6a62c6daae103f4ff57a132d6f95cec2]
+             sensor_msgs/LaserScan                 [90c7ef2dc6895d81024acba2ac42f369]
+             sensor_msgs/Temperature               [ff71b307acdbe7c871a5a6d7ed359100]
+             sensor_msgs/TimeReference             [fded64a0265108ba86c3d38fb11c0c16]
+             tf2_msgs/TFMessage                    [94810edda583a504dfda3829e70d7eec]
+             theora_image_transport/Packet         [33ac4e14a7cff32e7e0d65f18bb410f3]
+topics:      /diagnostics                                                  489 msgs    : diagnostic_msgs/DiagnosticArray       (3 connections)
+             /filter/free_acceleration                                   16363 msgs    : geometry_msgs/Vector3Stamped         
+             /filter/quaternion                                          16366 msgs    : geometry_msgs/QuaternionStamped      
+             /hokuyo0/parameter_descriptions                                 1 msg     : dynamic_reconfigure/ConfigDescription
+             /hokuyo0/parameter_updates                                      1 msg     : dynamic_reconfigure/Config           
+             /hokuyo1/parameter_descriptions                                 1 msg     : dynamic_reconfigure/ConfigDescription
+             /hokuyo1/parameter_updates                                      1 msg     : dynamic_reconfigure/Config           
+             /hokuyo2/parameter_descriptions                                 1 msg     : dynamic_reconfigure/ConfigDescription
+             /hokuyo2/parameter_updates                                      1 msg     : dynamic_reconfigure/Config           
+             /imu/acceleration                                           16366 msgs    : geometry_msgs/Vector3Stamped         
+             /imu/angular_velocity                                       16366 msgs    : geometry_msgs/Vector3Stamped         
+             /imu/data                                                   16367 msgs    : sensor_msgs/Imu                      
+             /imu/mag                                                    16366 msgs    : geometry_msgs/Vector3Stamped         
+             /imu/time_ref                                               16366 msgs    : sensor_msgs/TimeReference            
+             /rosout                                                        53 msgs    : rosgraph_msgs/Log                     (6 connections)
+             /rosout_agg                                                    32 msgs    : rosgraph_msgs/Log                    
+             /scan0                                                       5285 msgs    : sensor_msgs/LaserScan                
+             /scan1                                                       5206 msgs    : sensor_msgs/LaserScan                
+             /scan2                                                       5145 msgs    : sensor_msgs/LaserScan                
+             /temperature                                                16366 msgs    : sensor_msgs/Temperature              
+             /tf_static                                                      1 msg     : tf2_msgs/TFMessage                   
+             /usb_cam_external/camera_info                                 704 msgs    : sensor_msgs/CameraInfo               
+             /usb_cam_external/image_raw                                   705 msgs    : sensor_msgs/Image                    
+             /usb_cam_external/image_raw/theora                            710 msgs    : theora_image_transport/Packet        
+             /usb_cam_external/image_raw/theora/parameter_descriptions       1 msg     : dynamic_reconfigure/ConfigDescription
+             /usb_cam_external/image_raw/theora/parameter_updates            1 msg     : dynamic_reconfigure/Config

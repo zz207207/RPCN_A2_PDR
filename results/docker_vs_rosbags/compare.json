@@ -1,0 +1,114 @@
+{
+ "rosbags_vs_docker_api": {
+  "name": "imu_raw.csv vs imu_raw_docker.csv",
+  "rows": [
+   16367,
+   16367
+  ],
+  "same_row_count": true,
+  "bag_time_ns_all_equal": true,
+  "header_stamp_ns_all_equal": true,
+  "seq_all_equal": true,
+  "frame_id_all_equal": true,
+  "first_header_stamp_ns": [
+   1796053129836304243,
+   1796053129836304243
+  ],
+  "last_header_stamp_ns": [
+   1796053293493180140,
+   1796053293493180140
+  ],
+  "first_bag_time_ns": [
+   1796053129836893399,
+   1796053129836893399
+  ],
+  "last_bag_time_ns": [
+   1796053293493897479,
+   1796053293493897479
+  ],
+  "values_bitwise_equal": {
+   "ax": true,
+   "ay": true,
+   "az": true,
+   "gx": true,
+   "gy": true,
+   "gz": true
+  },
+  "max_abs_diff": {
+   "ax": 0.0,
+   "ay": 0.0,
+   "az": 0.0,
+   "gx": 0.0,
+   "gy": 0.0,
+   "gz": 0.0
+  },
+  "same_order": true
+ },
+ "rosbags_vs_rostopic_echo": {
+  "name": "imu_raw.csv vs rostopic echo -b -p",
+  "rows": [
+   16367,
+   16367
+  ],
+  "same_row_count": true,
+  "bag_time_ns_all_equal": true,
+  "header_stamp_ns_all_equal": true,
+  "seq_all_equal": true,
+  "frame_id_all_equal": true,
+  "first_header_stamp_ns": [
+   1796053129836304243,
+   1796053129836304243
+  ],
+  "last_header_stamp_ns": [
+   1796053293493180140,
+   1796053293493180140
+  ],
+  "first_bag_time_ns": [
+   1796053129836893399,
+   1796053129836893399
+  ],
+  "last_bag_time_ns": [
+   1796053293493897479,
+   1796053293493897479
+  ],
+  "values_bitwise_equal": {
+   "ax": true,
+   "ay": true,
+   "az": true,
+   "gx": true,
+   "gy": true,
+   "gz": true
+  },
+  "max_abs_diff": {
+   "ax": 0.0,
+   "ay": 0.0,
+   "az": 0.0,
+   "gx": 0.0,
+   "gy": 0.0,
+   "gz": 0.0
+  },
+  "same_order": true
+ },
+ "text_identical_imu_raw_vs_docker": true,
+ "rel_time_s_equal_text": true,
+ "rosbags_nan": 0,
+ "rosbags_dup_header_stamp": 0,
+ "rosbags_dup_bag_time": 0,
+ "rosbags_dt_header_s": {
+  "mean": 0.009999809110167422,
+  "std": 0.0004888450350817342,
+  "min": 0.004276284,
+  "max": 0.015263400000000002,
+  "rate_hz": 100.00190893476542
+ },
+ "docker_nan": 0,
+ "docker_dup_header_stamp": 0,
+ "docker_dup_bag_time": 0,
+ "docker_dt_header_s": {
+  "mean": 0.009999809110167422,
+  "std": 0.0004888450350817342,
+  "min": 0.004276284,
+  "max": 0.015263400000000002,
+  "rate_hz": 100.00190893476542
+ }
+}

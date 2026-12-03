@@ -1,0 +1,4 @@
+ROS_DISTRO=noetic
+ii  ros-noetic-rosbag           1.17.4-1focal.20250519.234429   amd64        This is a set of tools for recording from and playing back to ROS topics.
+ii  ros-noetic-xsens-mti-driver 0.2021.4-1focal.20250520.001158 amd64        ROS driver for Xsens MTi IMU sensors
+Python 3.8.10
