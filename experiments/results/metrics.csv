@@ -1,0 +1,7 @@
+dataset,experiment,model,calibration,D_xy_m,heading_closure_deg,total_heading_change_deg,turn_RMSE_deg,n_confirmed_turns,static_velocity_RMSE_mps,static_horizontal_velocity_RMSE_mps,static_drift_m,static_horizontal_drift_m,static_drift_rate_mps,D_z_m,n_confirmed_stationary,closure_reference_confirmed
+D2,E1,2D-CV,raw,10.191451670501724,27.098205335221554,-27.098205335221547,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,0,False
+D2,E2,2D-CV,calibrated,11.338263449146083,0.1866507796717081,-0.18665077967171917,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,0,False
+D2,E3,2D-ACC,raw,527.9934297441248,27.098205335221554,-27.098205335221547,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,0,False
+D2,E4,2D-ACC,calibrated,718.1798930220525,0.1866507796717081,-0.18665077967171917,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,0,False
+D2,E5,3D-INS,raw,8275.339605780255,27.50974377998289,-27.5097437799829,N/A,0,N/A,N/A,N/A,N/A,N/A,683.8035793843418,0,False
+D2,E6,3D-INS,calibrated,2794.0569024277543,1.2172463016380568,-1.2172463016380604,N/A,0,N/A,N/A,N/A,N/A,N/A,21.695581726626926,0,False

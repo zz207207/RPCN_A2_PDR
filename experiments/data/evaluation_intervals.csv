@@ -1,0 +1,11 @@
+dataset,event_id,event_type,start_s,end_s,reference_value,confirmed
+D2,S1,stationary,0.0,4.0,0,False
+D2,S2,stationary,157.0,163.6,0,False
+D2,T1,turn,17.8,21.9,N/A,False
+D2,T2,turn,43.2,46.0,-90,False
+D2,T3,turn,53.1,55.8,90,False
+D2,T4,turn,68.5,71.0,-90,False
+D2,T5,turn,93.3,99.7,N/A,False
+D2,T6,turn,121.6,124.0,90,False
+D2,T7,turn,135.4,138.0,-90,False
+D2,T8,turn,142.6,145.4,90,False
