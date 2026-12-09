@@ -1,0 +1,3 @@
+record,calibration,window,start_s,end_s,gyro_mean_x,gyro_mean_y,gyro_mean_z,gyro_mean_norm_rads,accel_residual_x,accel_residual_y,accel_residual_z,accel_residual_horizontal,quat_vs_accel_tilt_deg
+G4_1620,raw,start,0.5,3.63,-0.01125,0.00261,-0.00363,0.01211,0.1076,0.0201,0.0104,0.1094,0.876
+G4_1620,raw,end,171.74,173.24,-0.00874,-0.00475,0.01883,0.0213,-0.0011,-0.0067,0.0105,0.0067,0.56

@@ -1,0 +1,15 @@
+record,calibration,family,initial tilt,gyro bias,variant,horizontal_end_m,vertical_end_m,tilt_diff_vs_device_end_deg,heading_diff_vs_device_end_deg
+G4_1620,raw,3D gyro-only,first quaternion,none,host dt,6322.723843570767,686.125900761862,4.788910241622566,-9.474395820717683
+G4_1620,raw,3D gyro-only,first quaternion,none,device dt,6299.669929040402,683.5094471860791,4.7732497420659445,-9.419150507026329
+G4_1620,raw,3D gyro-only,first quaternion,static-window gyro bias,host dt,14106.746236311812,1126.950067506864,1.9159384984939016,-47.590399207511325
+G4_1620,raw,3D gyro-only,first quaternion,static-window gyro bias,device dt,14072.796783150472,1123.7610314929623,1.9595155640724453,-47.53051801712344
+G4_1620,raw,3D gyro-only,start-window accel,none,host dt,7092.202222683843,721.1435442611296,3.399230309315658,-9.605016603629267
+G4_1620,raw,3D gyro-only,start-window accel,none,device dt,7084.348236813186,719.1347147130522,3.4091508871091754,-9.549472751176113
+G4_1620,raw,3D gyro-only,start-window accel,static-window gyro bias,host dt,7835.285020431978,659.5305661424538,4.455279514735369,-47.74048408700376
+G4_1620,raw,3D gyro-only,start-window accel,static-window gyro bias,device dt,7807.709638962072,658.1496858512093,4.4971919962901605,-47.68118579202051
+G4_1620,raw,device attitude,-,-,v0_x = -0.1 m/s,322.1926567881028,183.18006150506312,,
+G4_1620,raw,device attitude,-,-,v0_y = -0.1 m/s,319.686993975694,183.18006150506312,,
+G4_1620,raw,device attitude,-,-,v0_x = +0.0 m/s,332.93033480970104,183.18006150506312,,
+G4_1620,raw,device attitude,-,-,v0_y = +0.0 m/s,332.93033480970104,183.18006150506312,,
+G4_1620,raw,device attitude,-,-,v0_x = +0.1 m/s,344.2103978569462,183.18006150506312,,
+G4_1620,raw,device attitude,-,-,v0_y = +0.1 m/s,346.5387885414807,183.18006150506312,,

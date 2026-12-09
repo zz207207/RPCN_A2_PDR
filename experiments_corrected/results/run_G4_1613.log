@@ -1,0 +1,17 @@
+G4_1613 samples 17163 duration 171.6 s | start window: (np.float64(0.5), np.float64(7.329305878)) | end window: (np.float64(165.937068731), np.float64(171.117021104)) | rest windows: [(np.float64(0.5), np.float64(7.3)), (np.float64(165.9), np.float64(171.1))]
+        key calibration  horizontal_end_m  vertical_end_m  total_heading_change_deg  median_walking_speed_mps  tilt_diff_vs_device_end_deg
+0       CV0         raw             11.70             NaN                    -24.79                      1.00                          NaN
+1       CV1         raw             10.92             NaN                    -26.12                      1.00                          NaN
+2       CVd         raw             12.50             NaN                    -48.68                      1.00                          NaN
+3       CV2         raw              9.28             NaN                    -26.12                      1.00                          NaN
+4      ACC0         raw           2560.05             NaN                    -24.79                     17.67                          NaN
+5      ACC1         raw           4475.86             NaN                    -48.68                     27.41                          NaN
+6      ACCg         raw           6495.63             NaN                    -23.20                     21.44                          NaN
+7      INS0         raw          31353.02         3939.80                    -24.27                    200.74                        17.44
+8      INS1         raw           6495.63          632.08                    -23.20                     21.45                         3.50
+9     INS1g         raw           3815.63           78.18                    -59.71                     17.44                         1.62
+10    INS_A         raw           4475.86          159.58                    -48.68                     27.43                          NaN
+11    INS_Z         raw           2149.73           51.63                    -48.68                     14.10                          NaN
+12    INS_R         raw           2036.23          172.20                    -48.68                     13.03                          NaN
+13   INS0_T         raw          31353.91         3939.16                    -24.27                    200.74                          NaN
+14  INS_A_T         raw           4475.65          158.81                    -48.68                     27.43                          NaN

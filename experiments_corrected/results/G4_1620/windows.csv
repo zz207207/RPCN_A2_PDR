@@ -1,0 +1,5 @@
+record,rule,start_s,end_s,duration_s,position
+G4_1620,strict rule: rest candidates (ZUPT / end constraint / residual checks),0.5,3.63,3.13,start
+G4_1620,strict rule: rest candidates (ZUPT / end constraint / residual checks),171.74,173.24,1.5,end
+G4_1620,loose rule: start-of-record candidate (initial tilt),0.5,6.85,6.35,start
+G4_1620,loose rule: start-of-record candidate (initial tilt),170.08,173.24,3.16,end

@@ -1,0 +1,2 @@
+record,calibration,initial tilt source,roll_quat_deg,pitch_quat_deg,roll_used_deg,pitch_used_deg,tilt_difference_deg
+G4_1620,raw,"strict start candidate mean specific force (0.5-3.6 s, 312 samples)",1.9,-2.468,0.355,-4.539,2.583

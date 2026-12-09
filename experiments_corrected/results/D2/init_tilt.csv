@@ -1,0 +1,3 @@
+record,calibration,initial tilt source,roll_quat_deg,pitch_quat_deg,roll_used_deg,pitch_used_deg,tilt_difference_deg
+D2,raw,"loose start candidate mean specific force (0.5-4.2 s, 375 samples)",-3.264,1.466,-3.993,1.504,0.73
+D2,A1,"loose start candidate mean specific force (0.5-4.2 s, 375 samples)",-3.264,1.466,-4.319,1.357,1.061

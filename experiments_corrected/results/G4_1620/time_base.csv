@@ -1,0 +1,3 @@
+record,time base,dt_mean_ms,dt_std_ms,dt_min_ms,dt_max_ms,total_s
+G4_1620,host header,9.999823225451824,0.5307237449754523,4.255396,15.457332000000001,173.736928719
+G4_1620,device /imu/time_ref (0 fallback interval),10.0,0.0,10.0,10.0,173.74

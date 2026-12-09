@@ -1,0 +1,76 @@
+record,key,family,label,calibration,constrained,horizontal_end_m,vertical_end_m,total_heading_change_deg,median_walking_speed_mps,max_speed_mps,tilt_diff_vs_device_mean_deg,tilt_diff_vs_device_end_deg
+D2,CV0,2D-CV,original (body gz),raw,False,10.191,,-27.098,1.0,1.0,,
+D2,CV1,2D-CV,tilt-aware heading,raw,False,11.177,,-32.707,1.0,1.0,,
+D2,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,10.993,,-32.868,1.0,1.0,,
+D2,CV2,2D-CV,tilt-aware + stop at rest windows,raw,True,8.427,,-32.707,1.0,1.0,,
+D2,ACC0,2D-ACC,"original (body ax, ay)",raw,False,527.993,,-27.098,5.884,10.65,,
+D2,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",raw,False,399.534,,-32.868,2.734,4.046,,
+D2,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",raw,False,7135.392,,-27.53,25.959,117.993,,
+D2,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",raw,False,8275.34,683.804,-27.51,32.415,134.01,6.003,2.298
+D2,INS1,3D-INS,"gyro-only, tilt from start rest candidate",raw,False,7135.392,616.628,-27.53,26.027,118.342,5.704,2.779
+D2,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),raw,False,4649.072,819.21,47.505,28.244,102.065,6.387,7.873
+D2,INS_A,3D-INS,device attitude (aided),raw,False,399.534,158.678,-32.868,2.943,4.443,,
+D2,INS_Z,3D-INS,device attitude + ZUPT,raw,True,379.05,145.197,-32.868,2.943,4.443,,
+D2,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,221.27,4.921,-32.868,1.782,3.105,,
+D2,INS0_T,3D-INS,INS0 with device-time dt,raw,False,8275.78,684.372,-27.51,32.417,134.015,,
+D2,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,398.533,158.157,-32.868,2.936,4.436,,
+D2,CV0,2D-CV,original (body gz),A1,False,11.338,,-0.187,1.0,1.0,,
+D2,CV1,2D-CV,tilt-aware heading,A1,False,11.105,,-2.147,1.0,1.0,,
+D2,CVd,2D-CV,device quaternion yaw (attitude-aided),A1,False,10.993,,-32.868,1.0,1.0,,
+D2,CV2,2D-CV,tilt-aware + stop at rest windows,A1,True,4.715,,-2.147,1.0,1.0,,
+D2,ACC0,2D-ACC,"original (body ax, ay)",A1,False,718.18,,-0.187,7.24,11.058,,
+D2,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",A1,False,506.91,,-32.868,3.924,5.242,,
+D2,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",A1,False,1340.123,,-1.222,7.196,18.606,,
+D2,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",A1,False,2794.057,21.696,-1.217,15.755,37.061,1.504,0.989
+D2,INS1,3D-INS,"gyro-only, tilt from start rest candidate",A1,False,1340.123,1.177,-1.222,7.196,18.606,0.867,0.782
+D2,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),A1,False,4769.288,992.745,47.523,27.719,104.088,6.374,7.52
+D2,INS_A,3D-INS,device attitude (aided),A1,False,506.91,4.657,-32.868,3.925,5.242,,
+D2,INS_Z,3D-INS,device attitude + ZUPT,A1,True,486.021,4.171,-32.868,3.925,5.242,,
+D2,INS_R,3D-INS,device attitude + retrospective constant residual,A1,True,266.707,1.248,-32.868,1.924,3.249,,
+D2,INS0_T,3D-INS,INS0 with device-time dt,A1,False,2794.514,22.234,-1.217,15.757,37.062,,
+D2,INS_A_T,3D-INS,INS_A with device-time dt,A1,False,505.982,4.13,-32.868,3.918,5.231,,
+G4_1613,CV0,2D-CV,original (body gz),raw,False,11.704,,-24.793,1.0,1.0,,
+G4_1613,CV1,2D-CV,tilt-aware heading,raw,False,10.918,,-26.125,1.0,1.0,,
+G4_1613,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,12.502,,-48.676,1.0,1.0,,
+G4_1613,CV2,2D-CV,tilt-aware + stop at rest windows,raw,True,9.278,,-26.125,1.0,1.0,,
+G4_1613,ACC0,2D-ACC,"original (body ax, ay)",raw,False,2560.048,,-24.793,17.673,25.266,,
+G4_1613,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",raw,False,4475.864,,-48.676,27.415,28.858,,
+G4_1613,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",raw,False,6495.635,,-23.202,21.442,109.05,,
+G4_1613,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",raw,False,31353.016,3939.8,-24.267,200.735,358.784,12.119,17.439
+G4_1613,INS1,3D-INS,"gyro-only, tilt from start rest candidate",raw,False,6495.635,632.082,-23.202,21.446,109.395,5.997,3.501
+G4_1613,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),raw,False,3815.627,78.176,-59.705,17.441,54.452,3.177,1.623
+G4_1613,INS_A,3D-INS,device attitude (aided),raw,False,4475.864,159.578,-48.676,27.432,28.861,,
+G4_1613,INS_Z,3D-INS,device attitude + ZUPT,raw,True,2149.735,51.63,-48.676,14.096,15.687,,
+G4_1613,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,2036.227,172.198,-48.676,13.028,22.153,,
+G4_1613,INS0_T,3D-INS,INS0 with device-time dt,raw,False,31353.906,3939.163,-24.267,200.735,358.79,,
+G4_1613,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,4475.653,158.812,-48.676,27.431,28.86,,
+G4_1616,CV0,2D-CV,original (body gz),raw,False,11.82,,-24.23,1.0,1.0,,
+G4_1616,CV1,2D-CV,tilt-aware heading,raw,False,11.367,,-25.637,1.0,1.0,,
+G4_1616,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,12.563,,-18.365,1.0,1.0,,
+G4_1616,CV2,2D-CV,tilt-aware + stop at rest windows,raw,True,9.617,,-25.637,1.0,1.0,,
+G4_1616,ACC0,2D-ACC,"original (body ax, ay)",raw,False,3031.182,,-24.23,23.595,33.609,,
+G4_1616,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",raw,False,102.465,,-18.365,1.031,2.564,,
+G4_1616,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",raw,False,5078.137,,-21.802,20.281,92.371,,
+G4_1616,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",raw,False,4051.36,460.429,-21.811,22.776,81.783,5.204,4.664
+G4_1616,INS1,3D-INS,"gyro-only, tilt from start rest candidate",raw,False,5078.137,495.505,-21.802,20.285,92.638,5.303,4.224
+G4_1616,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),raw,False,1374.327,165.59,-65.508,9.135,22.553,1.289,1.928
+G4_1616,INS_A,3D-INS,device attitude (aided),raw,False,102.465,187.039,-18.365,1.779,2.586,,
+G4_1616,INS_Z,3D-INS,device attitude + ZUPT,raw,True,86.237,170.735,-18.365,1.755,2.279,,
+G4_1616,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,80.097,3.322,-18.365,1.004,2.527,,
+G4_1616,INS0_T,3D-INS,INS0 with device-time dt,raw,False,4052.789,460.223,-21.811,22.772,81.793,,
+G4_1616,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,102.361,187.214,-18.365,1.781,2.586,,
+G4_1620,CV0,2D-CV,original (body gz),raw,False,11.384,,-21.062,1.0,1.0,,
+G4_1620,CV1,2D-CV,tilt-aware heading,raw,False,11.953,,-23.99,1.0,1.0,,
+G4_1620,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,12.896,,-10.287,1.0,1.0,,
+G4_1620,CV2,2D-CV,tilt-aware + stop at rest windows,raw,True,11.599,,-23.99,1.0,1.0,,
+G4_1620,ACC0,2D-ACC,"original (body ax, ay)",raw,False,3029.555,,-21.062,20.732,28.026,,
+G4_1620,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",raw,False,332.93,,-10.287,2.021,4.804,,
+G4_1620,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",raw,False,7092.202,,-19.892,28.626,111.659,,
+G4_1620,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",raw,False,6322.724,686.126,-19.761,22.118,117.68,6.303,4.789
+G4_1620,INS1,3D-INS,"gyro-only, tilt from start rest candidate",raw,False,7092.202,721.144,-19.892,28.637,112.061,5.894,3.399
+G4_1620,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),raw,False,7835.285,659.531,-58.028,27.706,121.525,5.813,4.455
+G4_1620,INS_A,3D-INS,device attitude (aided),raw,False,332.93,183.18,-10.287,2.205,5.112,,
+G4_1620,INS_Z,3D-INS,device attitude + ZUPT,raw,True,285.457,173.177,-10.287,2.193,4.769,,
+G4_1620,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,145.921,14.874,-10.287,1.42,2.351,,
+G4_1620,INS0_T,3D-INS,INS0 with device-time dt,raw,False,6322.83,685.519,-19.761,22.113,117.683,,
+G4_1620,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,332.908,183.803,-10.287,2.21,5.113,,

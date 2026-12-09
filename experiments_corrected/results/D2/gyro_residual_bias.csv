@@ -1,0 +1,7 @@
+record,calibration,window,start_s,end_s,gyro_mean_x,gyro_mean_y,gyro_mean_z
+D2,raw,start,0.5,4.25,-0.00207,-0.00346,0.00018
+D2,raw,end,156.77,163.16,-0.0101,0.00441,-0.00801
+D2,raw,used for INS1g (all strict rest windows),,,-0.0101,0.00441,-0.00801
+D2,A1,start,0.5,4.25,0.00296,-0.00309,0.00305
+D2,A1,end,156.77,163.16,-0.00507,0.00478,-0.00514
+D2,A1,used for INS1g (all strict rest windows),,,-0.00507,0.00478,-0.00514
