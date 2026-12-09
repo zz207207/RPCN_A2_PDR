@@ -20,7 +20,7 @@ def load(rec, key, calib):
 
 
 def calibs_of(rec):
-    return ["raw", "A1"] if rec == "D2" else ["raw"]
+    return ["raw", "A1"]
 
 
 def cal_title(c):
@@ -183,7 +183,7 @@ Units: metres, seconds, degrees; coordinates are gravity-aligned with the initia
 | INS_R | 3D-INS | constraint-assisted (hypothesis) | INS_A with a constant world-frame residual acceleration estimated from the end-candidate velocity (v=0 there, v(0)=0) | end velocity constraint is used by construction, so the zero end velocity is NOT a validation; the horizontal constant-residual assumption was contradicted earlier in D2 |
 | INS0_T, INS_A_T | 3D-INS | time base | same as INS0 / INS_A with dt from `/imu/time_ref` (device clock) | device time |
 
-A1 parameters are applied to D2 (the Group14 device) only. For Group4 the device identity is not recorded, so A1 is not applied and only raw runs exist ("A1-calibrated: not applicable").
+A1 parameters (Group14 device) are applied unchanged to every record. Group4 is treated as the **same physical device** as Group14, as stated by the user; the bags themselves do not record model or serial number, so this is not verifiable from the data. The raw runs are kept next to the A1 runs.
 """)
 for rec in ["D2"]:
     L.append(f"## D2 (Group14, bag _202611301638.46; 16367 samples, 163.7 s)\n")
@@ -202,8 +202,8 @@ for rec in ["D2"]:
 open("results/comparison/_d2_part.md", "w").write("\n".join(L))
 # Group4 sections
 G = []
-G.append("## Group4 (SURFdrive `group 4`, 3 bags; A1 not applied, raw only)\n")
-G.append("Same code, same rules (thresholds not re-tuned). Device identity of Group4 is not recorded, so A1 is not applied; the extra static-window gyro bias (INS1g) is the only calibration-like version.\n")
+G.append("## Group4 (SURFdrive `group 4`, 3 bags; A1 applied, treated as the same device)\n")
+G.append("Same code, same rules (thresholds not re-tuned). Both raw and A1-calibrated runs are shown.\n")
 for rec in ["G4_1613", "G4_1616", "G4_1620"]:
     G.append(f"### {rec}\n")
     G.append("IMU rest candidates (strict rule):\n\n" + md_table(pd.read_csv(f"results/{rec}/windows.csv").query("rule.str.startswith('strict')")[["start_s", "end_s", "duration_s", "position"]]) + "\n")

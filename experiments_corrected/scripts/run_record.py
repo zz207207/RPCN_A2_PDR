@@ -5,7 +5,7 @@
 #   3D-INS: INS0 original (gyro-only, first-quaternion tilt) | INS1 gyro-only, tilt from start rest window | INS1g = INS1 + static-window gyro bias
 #           (extra calibration, separate label) | INS_A device attitude | INS_Z = INS_A + ZUPT | INS_R = INS_A + retrospective
 #           constant world residual from end-window velocity | INS0_T, INS_A_T = same with device-time dt
-# Calibration sets: raw; A1 only for the Group14 device (D2). The A1 parameters are NOT applied to other devices.
+# Calibration sets: raw and A1 for every record (Group4 is treated as the same device as Group14, as stated by the user).
 import os, sys
 import numpy as np
 import pandas as pd
@@ -30,8 +30,7 @@ except ValueError as e:
 acc_raw, gyr_raw = imu[["ax", "ay", "az"]].to_numpy(), imu[["gx", "gy", "gz"]].to_numpy()
 q = imu[["qx", "qy", "qz", "qw"]].to_numpy()
 calibs = {"raw": (acc_raw, gyr_raw)}
-if rec == "D2":                                    # same device as the A1 estimate (Group14); other devices: not assumed
-    calibs["A1"] = ic.calibrate(acc_raw, gyr_raw, ic.A1)
+calibs["A1"] = ic.calibrate(acc_raw, gyr_raw, ic.A1)   # D2 = Group14 device; Group4 treated as the SAME device (stated by the user, not verifiable from the bags)
 R_dev = ic.device_attitude(q)
 R0_quat = ic.initial_attitude_from_quaternion(q[0])
 

@@ -44,6 +44,21 @@ G4_1613,INS_Z,3D-INS,device attitude + ZUPT,raw,True,2149.735,51.63,-48.676,14.0
 G4_1613,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,2036.227,172.198,-48.676,13.028,22.153,,
 G4_1613,INS0_T,3D-INS,INS0 with device-time dt,raw,False,31353.906,3939.163,-24.267,200.735,358.79,,
 G4_1613,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,4475.653,158.812,-48.676,27.431,28.86,,
+G4_1613,CV0,2D-CV,original (body gz),A1,False,14.882,,3.427,1.0,1.0,,
+G4_1613,CV1,2D-CV,tilt-aware heading,A1,False,15.013,,4.544,1.0,1.0,,
+G4_1613,CVd,2D-CV,device quaternion yaw (attitude-aided),A1,False,12.502,,-48.676,1.0,1.0,,
+G4_1613,CV2,2D-CV,tilt-aware + stop at rest windows,A1,True,3.005,,4.544,1.0,1.0,,
+G4_1613,ACC0,2D-ACC,"original (body ax, ay)",A1,False,2550.686,,3.427,17.013,27.717,,
+G4_1613,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",A1,False,4592.57,,-48.676,28.326,29.838,,
+G4_1613,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",A1,False,835.432,,4.055,3.926,11.2,,
+G4_1613,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",A1,False,37716.478,4989.825,4.116,222.319,442.279,14.248,14.39
+G4_1613,INS1,3D-INS,"gyro-only, tilt from start rest candidate",A1,False,835.432,16.116,4.055,3.927,11.202,1.537,0.636
+G4_1613,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),A1,False,2952.758,60.787,-59.727,11.49,44.842,2.955,1.531
+G4_1613,INS_A,3D-INS,device attitude (aided),A1,False,4592.57,321.621,-48.676,28.392,29.896,,
+G4_1613,INS_Z,3D-INS,device attitude + ZUPT,A1,True,2290.471,83.398,-48.676,15.204,16.923,,
+G4_1613,INS_R,3D-INS,device attitude + retrospective constant residual,A1,True,2203.186,166.076,-48.676,15.007,22.22,,
+G4_1613,INS0_T,3D-INS,INS0 with device-time dt,A1,False,37717.652,4989.204,4.116,222.318,442.288,,
+G4_1613,INS_A_T,3D-INS,INS_A with device-time dt,A1,False,4592.365,320.86,-48.676,28.39,29.895,,
 G4_1616,CV0,2D-CV,original (body gz),raw,False,11.82,,-24.23,1.0,1.0,,
 G4_1616,CV1,2D-CV,tilt-aware heading,raw,False,11.367,,-25.637,1.0,1.0,,
 G4_1616,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,12.563,,-18.365,1.0,1.0,,
@@ -59,6 +74,21 @@ G4_1616,INS_Z,3D-INS,device attitude + ZUPT,raw,True,86.237,170.735,-18.365,1.75
 G4_1616,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,80.097,3.322,-18.365,1.004,2.527,,
 G4_1616,INS0_T,3D-INS,INS0 with device-time dt,raw,False,4052.789,460.223,-21.811,22.772,81.793,,
 G4_1616,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,102.361,187.214,-18.365,1.781,2.586,,
+G4_1616,CV0,2D-CV,original (body gz),A1,False,14.247,,2.956,1.0,1.0,,
+G4_1616,CV1,2D-CV,tilt-aware heading,A1,False,14.795,,3.881,1.0,1.0,,
+G4_1616,CVd,2D-CV,device quaternion yaw (attitude-aided),A1,False,12.563,,-18.365,1.0,1.0,,
+G4_1616,CV2,2D-CV,tilt-aware + stop at rest windows,A1,True,9.045,,3.881,1.0,1.0,,
+G4_1616,ACC0,2D-ACC,"original (body ax, ay)",A1,False,3057.311,,2.956,22.439,35.919,,
+G4_1616,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",A1,False,190.911,,-18.365,1.458,2.563,,
+G4_1616,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",A1,False,1698.959,,3.769,11.271,19.277,,
+G4_1616,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",A1,False,2835.788,6.836,3.768,17.866,33.36,1.239,1.027
+G4_1616,INS1,3D-INS,"gyro-only, tilt from start rest candidate",A1,False,1698.959,26.054,3.769,11.273,19.278,0.799,0.79
+G4_1616,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),A1,False,707.92,20.781,-65.522,6.2,11.933,1.105,1.605
+G4_1616,INS_A,3D-INS,device attitude (aided),A1,False,190.911,38.272,-18.365,1.47,2.585,,
+G4_1616,INS_Z,3D-INS,device attitude + ZUPT,A1,True,157.041,33.812,-18.365,1.367,2.31,,
+G4_1616,INS_R,3D-INS,device attitude + retrospective constant residual,A1,True,233.351,10.821,-18.365,1.541,2.858,,
+G4_1616,INS0_T,3D-INS,INS0 with device-time dt,A1,False,2834.698,7.035,3.768,17.857,33.35,,
+G4_1616,INS_A_T,3D-INS,INS_A with device-time dt,A1,False,190.087,38.441,-18.365,1.471,2.578,,
 G4_1620,CV0,2D-CV,original (body gz),raw,False,11.384,,-21.062,1.0,1.0,,
 G4_1620,CV1,2D-CV,tilt-aware heading,raw,False,11.953,,-23.99,1.0,1.0,,
 G4_1620,CVd,2D-CV,device quaternion yaw (attitude-aided),raw,False,12.896,,-10.287,1.0,1.0,,
@@ -74,3 +104,18 @@ G4_1620,INS_Z,3D-INS,device attitude + ZUPT,raw,True,285.457,173.177,-10.287,2.1
 G4_1620,INS_R,3D-INS,device attitude + retrospective constant residual,raw,True,145.921,14.874,-10.287,1.42,2.351,,
 G4_1620,INS0_T,3D-INS,INS0 with device-time dt,raw,False,6322.83,685.519,-19.761,22.113,117.683,,
 G4_1620,INS_A_T,3D-INS,INS_A with device-time dt,raw,False,332.908,183.803,-10.287,2.21,5.113,,
+G4_1620,CV0,2D-CV,original (body gz),A1,False,12.555,,7.507,1.0,1.0,,
+G4_1620,CV1,2D-CV,tilt-aware heading,A1,False,12.713,,7.681,1.0,1.0,,
+G4_1620,CVd,2D-CV,device quaternion yaw (attitude-aided),A1,False,12.896,,-10.287,1.0,1.0,,
+G4_1620,CV2,2D-CV,tilt-aware + stop at rest windows,A1,True,8.19,,7.681,1.0,1.0,,
+G4_1620,ACC0,2D-ACC,"original (body ax, ay)",A1,False,3056.349,,7.507,22.133,26.38,,
+G4_1620,ACC1,2D-ACC,"tilt-compensated (device attitude, X/Y)",A1,False,446.953,,-10.287,3.638,5.65,,
+G4_1620,ACCg,2D-ACC,"tilt-compensated (gyro-only attitude, X/Y)",A1,False,1825.139,,7.501,12.618,16.639,,
+G4_1620,INS0,3D-INS,"original (gyro-only, first-quaternion tilt)",A1,False,5762.445,106.26,7.628,31.677,70.14,2.331,1.936
+G4_1620,INS1,3D-INS,"gyro-only, tilt from start rest candidate",A1,False,1825.139,5.358,7.501,12.619,16.639,0.782,1.055
+G4_1620,INS1g,3D-INS,INS1 + static-window gyro bias (extra calibration),A1,False,7409.768,821.434,-58.05,24.567,118.529,5.78,4.787
+G4_1620,INS_A,3D-INS,device attitude (aided),A1,False,446.953,5.999,-10.287,3.639,5.651,,
+G4_1620,INS_Z,3D-INS,device attitude + ZUPT,A1,True,433.057,7.597,-10.287,3.444,5.474,,
+G4_1620,INS_R,3D-INS,device attitude + retrospective constant residual,A1,True,282.171,2.771,-10.287,1.794,3.873,,
+G4_1620,INS0_T,3D-INS,INS0 with device-time dt,A1,False,5762.385,105.634,7.628,31.673,70.146,,
+G4_1620,INS_A_T,3D-INS,INS_A with device-time dt,A1,False,446.972,6.615,-10.287,3.641,5.651,,

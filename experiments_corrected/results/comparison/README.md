@@ -22,7 +22,7 @@ Units: metres, seconds, degrees; coordinates are gravity-aligned with the initia
 | INS_R | 3D-INS | constraint-assisted (hypothesis) | INS_A with a constant world-frame residual acceleration estimated from the end-candidate velocity (v=0 there, v(0)=0) | end velocity constraint is used by construction, so the zero end velocity is NOT a validation; the horizontal constant-residual assumption was contradicted earlier in D2 |
 | INS0_T, INS_A_T | 3D-INS | time base | same as INS0 / INS_A with dt from `/imu/time_ref` (device clock) | device time |
 
-A1 parameters are applied to D2 (the Group14 device) only. For Group4 the device identity is not recorded, so A1 is not applied and only raw runs exist ("A1-calibrated: not applicable").
+A1 parameters (Group14 device) are applied unchanged to every record. Group4 is treated as the **same physical device** as Group14, as stated by the user; the bags themselves do not record model or serial number, so this is not verifiable from the data. The raw runs are kept next to the A1 runs.
 
 ## D2 (Group14, bag _202611301638.46; 16367 samples, 163.7 s)
 
@@ -141,27 +141,24 @@ A1 parameters are applied to D2 (the Group14 device) only. For Group4 the device
 | D2 | host header | 9.9998 | 0.4888 | 4.2763 | 15.2634 | 163.6569 |
 | D2 | device /imu/time_ref (1 fallback interval) | 10.0 | 0.0 | 10.0 | 10.0 | 163.66 |
 
-## Applicability of the A1 parameters to Group4 (checked, not assumed)
-The device identity (model/serial) of Group4 is not recorded in the bags, so "same device" cannot be established. Rest-candidate means of the raw signals, against the A1 values (bg = [-0.00503, -0.00037, -0.00287] rad/s, ba_z = +0.0125 m/s^2):
+## A1 on Group4: how it was applied and what the data show
+Group4 is treated as the **same physical device** as Group14 (stated by the user); the bags do not record model or serial number, so this cannot be verified from the data. A1 (ba, sa, bg, sg = 0) is applied unchanged to all four records, with no re-estimation. Effect of A1 per record:
 
-| record | window | time [s] | raw gyro mean x [rad/s] | y | z | raw accel z residual R(q)f+g [m/s^2] |
+| record | gyro-only tilt diff to device (mean) raw -> A1 [deg] | INS1 horizontal end raw -> A1 [m] | INS_A vertical end raw -> A1 [m] | INS_A horizontal end raw -> A1 [m] | CV1 heading change raw -> A1 [deg] | A1 gyro mean in the end candidate [rad/s] |
 |---|---|---|---|---|---|---|
-| D2 | start | 0.5-4.2 | -0.0021 | -0.0035 | 0.0002 | 0.0112 |
-| D2 | end | 156.8-163.2 | -0.0101 | 0.0044 | -0.0080 | 0.0115 |
-| G4_1613 | start | 0.5-7.3 | -0.0041 | -0.0011 | 0.0012 | -0.1673 |
-| G4_1613 | end | 165.9-171.1 | -0.0049 | 0.0020 | 0.0069 | 0.0158 |
-| G4_1616 | start | 0.5-4.2 | -0.0044 | 0.0036 | -0.0015 | 0.0153 |
-| G4_1616 | end | 162.7-164.8 | -0.0050 | -0.0086 | 0.0147 | 0.0142 |
-| G4_1620 | start | 0.5-3.6 | -0.0112 | 0.0026 | -0.0036 | 0.0104 |
-| G4_1620 | end | 171.7-173.2 | -0.0087 | -0.0047 | 0.0188 | 0.0105 |
+| D2 | 5.7 -> 0.9 | 7135 -> 1340 | 158.7 -> 4.7 | 400 -> 507 | -32.7 -> -2.1 | (-0.0051, 0.0048, -0.0051) |
+| G4_1613 | 6.0 -> 1.5 | 6496 -> 835 | 159.6 -> 321.6 | 4476 -> 4593 | -26.1 -> 4.5 | (0.0001, 0.0024, 0.0097) |
+| G4_1616 | 5.3 -> 0.8 | 5078 -> 1699 | 187.0 -> 38.3 | 102 -> 191 | -25.6 -> 3.9 | (0.0000, -0.0082, 0.0175) |
+| G4_1620 | 5.9 -> 0.8 | 7092 -> 1825 | 183.2 -> 6.0 | 333 -> 447 | -24.0 -> 7.7 | (-0.0037, -0.0044, 0.0217) |
 
-- Accelerometer z: the raw residual after gravity compensation is +0.010 to +0.016 m/s^2 in every candidate of D2 and Group4, in line with A1's ba_z = +0.0125. This is consistent with a similar z bias but does not prove the same device.
-- Gyroscope: in the Group4 end candidates the raw z mean is +0.007 to +0.019 rad/s, opposite in sign to A1's bg_z = -0.0029, and the x/y values do not match A1 either; in D2 the raw end candidate (-0.010, +0.004, -0.008) is of the same order as A1's bg. The Group4 gyro evidence does not support A1.
-- Decision: **A1 is not applied to Group4**; only raw runs exist (A1-calibrated = not applicable). The static-window gyro bias (INS1g) is the only calibration-like version there, estimated from each record's own rest candidates.
+- Consistent across all four records: A1 brings the gyro-only attitude closer to the device attitude (mean tilt difference 5.3-6.0 deg -> 0.8-1.5 deg), lowers the gyro-only 3D end displacement 3-8 times, and shifts the gyro heading change by about +20 to +30 deg (raw -21 to -27 deg -> -2 to +8 deg), the size expected from bg_z = -0.0029 rad/s over 165-174 s. This supports the A1 gyro bias being appropriate for these records. It is consistency with another sensor output (the device attitude), not proof against ground truth.
+- Vertical: A1 removes the z bias in D2 (158.7 -> 4.7 m), G4_1616 (187.0 -> 38.3 m) and G4_1620 (183.2 -> 6.0 m); in G4_1613 the vertical result got larger (159.6 -> 321.6 m) because that record starts with a wrong device quaternion tilt (see C).
+- Horizontal: A1 does not reduce the horizontal end displacement of the device-attitude version (D2 400 -> 507, G4_1616 102 -> 191, G4_1620 333 -> 447, G4_1613 4476 -> 4593 m).
+- Not resolved: the A1 gyro mean in the Group4 end candidates stays +0.010 to +0.022 rad/s in z (D2: -0.005), so either those end candidates are not at rest or the gyro z bias differs somewhat between sessions.
 
-## Group4 (SURFdrive `group 4`, 3 bags; A1 not applied, raw only)
+## Group4 (SURFdrive `group 4`, 3 bags; A1 applied, treated as the same device)
 
-Same code, same rules (thresholds not re-tuned). Device identity of Group4 is not recorded, so A1 is not applied; the extra static-window gyro bias (INS1g) is the only calibration-like version.
+Same code, same rules (thresholds not re-tuned). Both raw and A1-calibrated runs are shown.
 
 ### G4_1613
 
@@ -174,6 +171,18 @@ IMU rest candidates (strict rule):
 
 | ID | version | calib | horiz. end [m] | vert. end [m] | heading change [deg] | median speed [m/s] | mean tilt diff to device [deg] |
 |---|---|---|---|---|---|---|---|
+| CV0 | original (body gz) | A1 | 14.88 | - | 3.43 | 1.0 | - |
+| CV1 | tilt-aware heading | A1 | 15.01 | - | 4.54 | 1.0 | - |
+| CVd | device quaternion yaw (attitude-aided) | A1 | 12.5 | - | -48.68 | 1.0 | - |
+| CV2 | tilt-aware + stop at rest windows | A1 | 3.0 | - | 4.54 | 1.0 | - |
+| ACC0 | original (body ax, ay) | A1 | 2550.69 | - | 3.43 | 17.01 | - |
+| ACC1 | tilt-compensated (device attitude, X/Y) | A1 | 4592.57 | - | -48.68 | 28.33 | - |
+| INS0 | original (gyro-only, first-quaternion tilt) | A1 | 37716.48 | 4989.83 | 4.12 | 222.32 | 14.25 |
+| INS1 | gyro-only, tilt from start rest candidate | A1 | 835.43 | 16.12 | 4.05 | 3.93 | 1.54 |
+| INS1g | INS1 + static-window gyro bias (extra calibration) | A1 | 2952.76 | 60.79 | -59.73 | 11.49 | 2.95 |
+| INS_A | device attitude (aided) | A1 | 4592.57 | 321.62 | -48.68 | 28.39 | - |
+| INS_Z | device attitude + ZUPT | A1 | 2290.47 | 83.4 | -48.68 | 15.2 | - |
+| INS_R | device attitude + retrospective constant residual | A1 | 2203.19 | 166.08 | -48.68 | 15.01 | - |
 | CV0 | original (body gz) | raw | 11.7 | - | -24.79 | 1.0 | - |
 | CV1 | tilt-aware heading | raw | 10.92 | - | -26.12 | 1.0 | - |
 | CVd | device quaternion yaw (attitude-aided) | raw | 12.5 | - | -48.68 | 1.0 | - |
@@ -205,6 +214,18 @@ IMU rest candidates (strict rule):
 
 | ID | version | calib | horiz. end [m] | vert. end [m] | heading change [deg] | median speed [m/s] | mean tilt diff to device [deg] |
 |---|---|---|---|---|---|---|---|
+| CV0 | original (body gz) | A1 | 14.25 | - | 2.96 | 1.0 | - |
+| CV1 | tilt-aware heading | A1 | 14.79 | - | 3.88 | 1.0 | - |
+| CVd | device quaternion yaw (attitude-aided) | A1 | 12.56 | - | -18.37 | 1.0 | - |
+| CV2 | tilt-aware + stop at rest windows | A1 | 9.04 | - | 3.88 | 1.0 | - |
+| ACC0 | original (body ax, ay) | A1 | 3057.31 | - | 2.96 | 22.44 | - |
+| ACC1 | tilt-compensated (device attitude, X/Y) | A1 | 190.91 | - | -18.37 | 1.46 | - |
+| INS0 | original (gyro-only, first-quaternion tilt) | A1 | 2835.79 | 6.84 | 3.77 | 17.87 | 1.24 |
+| INS1 | gyro-only, tilt from start rest candidate | A1 | 1698.96 | 26.05 | 3.77 | 11.27 | 0.8 |
+| INS1g | INS1 + static-window gyro bias (extra calibration) | A1 | 707.92 | 20.78 | -65.52 | 6.2 | 1.1 |
+| INS_A | device attitude (aided) | A1 | 190.91 | 38.27 | -18.37 | 1.47 | - |
+| INS_Z | device attitude + ZUPT | A1 | 157.04 | 33.81 | -18.37 | 1.37 | - |
+| INS_R | device attitude + retrospective constant residual | A1 | 233.35 | 10.82 | -18.37 | 1.54 | - |
 | CV0 | original (body gz) | raw | 11.82 | - | -24.23 | 1.0 | - |
 | CV1 | tilt-aware heading | raw | 11.37 | - | -25.64 | 1.0 | - |
 | CVd | device quaternion yaw (attitude-aided) | raw | 12.56 | - | -18.37 | 1.0 | - |
@@ -236,6 +257,18 @@ IMU rest candidates (strict rule):
 
 | ID | version | calib | horiz. end [m] | vert. end [m] | heading change [deg] | median speed [m/s] | mean tilt diff to device [deg] |
 |---|---|---|---|---|---|---|---|
+| CV0 | original (body gz) | A1 | 12.56 | - | 7.51 | 1.0 | - |
+| CV1 | tilt-aware heading | A1 | 12.71 | - | 7.68 | 1.0 | - |
+| CVd | device quaternion yaw (attitude-aided) | A1 | 12.9 | - | -10.29 | 1.0 | - |
+| CV2 | tilt-aware + stop at rest windows | A1 | 8.19 | - | 7.68 | 1.0 | - |
+| ACC0 | original (body ax, ay) | A1 | 3056.35 | - | 7.51 | 22.13 | - |
+| ACC1 | tilt-compensated (device attitude, X/Y) | A1 | 446.95 | - | -10.29 | 3.64 | - |
+| INS0 | original (gyro-only, first-quaternion tilt) | A1 | 5762.44 | 106.26 | 7.63 | 31.68 | 2.33 |
+| INS1 | gyro-only, tilt from start rest candidate | A1 | 1825.14 | 5.36 | 7.5 | 12.62 | 0.78 |
+| INS1g | INS1 + static-window gyro bias (extra calibration) | A1 | 7409.77 | 821.43 | -58.05 | 24.57 | 5.78 |
+| INS_A | device attitude (aided) | A1 | 446.95 | 6.0 | -10.29 | 3.64 | - |
+| INS_Z | device attitude + ZUPT | A1 | 433.06 | 7.6 | -10.29 | 3.44 | - |
+| INS_R | device attitude + retrospective constant residual | A1 | 282.17 | 2.77 | -10.29 | 1.79 | - |
 | CV0 | original (body gz) | raw | 11.38 | - | -21.06 | 1.0 | - |
 | CV1 | tilt-aware heading | raw | 11.95 | - | -23.99 | 1.0 | - |
 | CVd | device quaternion yaw (attitude-aided) | raw | 12.9 | - | -10.29 | 1.0 | - |
@@ -270,33 +303,32 @@ Same rules and thresholds for every record (no re-tuning): IMU-only rest candida
 
 ## What was fixed, what remains (A-D)
 **A. Implementation errors / shortcomings fixed**
-- 2D-CV used the body-z rate as heading rate. For a rigid rotation about the vertical with the device tilted by 25 deg this under-reports the turn (1.359 vs 1.500 rad in the test) and fails at 85 deg pitch (0.129 rad); the tilt-aware update (R omega)_z is exact in all tested tilts (test file below). Effect on D2: total heading change -27.1 -> -32.7 deg (raw), -0.2 -> -2.1 deg (A1); Group4: -24.8 -> -26.1, -24.2 -> -25.6, -21.1 -> -24.0 deg. The same-sign shift in all four records shows the tilt effect is real; the end distance of the 2D-CV paths hardly changes (10-13 m, fixed 1 m/s).
-- 2D-ACC used body ax, ay as horizontal acceleration, including the gravity component of a tilted device: a pure 10/-5 deg tilt at rest gives 214 m of false displacement in 15 s (test). The tilt-compensated version (X/Y of the device-attitude integration) removes it: D2 528 -> 400 m (raw), 718 -> 507 m (A1); Group4: 3031 -> 102 m, 3030 -> 333 m, but 2560 -> 4476 m for G4_1613 (see C).
-- A design error found in this round and fixed: the first version of the static-window gyro bias used the loose start candidate, whose mean gyro (0.017 rad/s in D2) shows it is not at rest; now only strict candidates are used.
-- Time base: header-time dt (4.2-15.5 ms jitter) is host receive jitter; `/imu/time_ref` (device clock) is exactly 10.000 ms per step with no gaps, wraps or duplicates, matched to IMU samples by identical header stamp (D2/G4_1616/G4_1620: sample i; G4_1613: sample i+1; at most one sample without device time, filled with the median device step). Using the device time changes the end displacement by <= 2 m (e.g. INS0 8275.3 -> 8275.8 m; INS_A 399.5 -> 398.5 m): not a significant error source.
+- 2D-CV used the body-z rate as heading rate. For a rigid rotation about the vertical with the device tilted by 25 deg this under-reports the turn (1.359 vs 1.500 rad in the test) and fails at 85 deg pitch (0.129 rad); the tilt-aware update (R omega)_z is exact in all tested tilts. Heading change CV0 -> CV1: D2 -27.1 -> -32.7 (raw), -0.2 -> -2.1 (A1); G4_1613 -24.8 -> -26.1 and 3.4 -> 4.5; G4_1616 -24.2 -> -25.6 and 3.0 -> 3.9; G4_1620 -21.1 -> -24.0 and 7.5 -> 7.7 deg. The shift has the same sign in all eight pairs. The end distance of the 2D-CV paths hardly changes (10-15 m, fixed 1 m/s).
+- 2D-ACC used body ax, ay as horizontal acceleration including the gravity component of a tilted device: a pure 10/-5 deg tilt at rest gives 214 m of false displacement in 15 s (test). The tilt-compensated version removes it: raw D2 528 -> 400, G4_1616 3031 -> 102, G4_1620 3030 -> 333 m; A1 D2 718 -> 507, G4_1616 3057 -> 191, G4_1620 3056 -> 447 m; G4_1613 gets worse (2560 -> 4476 raw, 2551 -> 4593 A1 m, see C).
+- Design error found and fixed: the first static-window gyro bias used the loose start candidate (mean gyro 0.017 rad/s in D2 = not at rest); now only strict candidates are used.
+- Time base: header-time dt (4.2-15.5 ms) is host receive jitter; `/imu/time_ref` (device clock) is exactly 10.000 ms per step with no gaps, wraps or duplicates, matched to IMU samples by identical header stamp (G4_1613: sample i+1; others: sample i; at most one sample without device time, filled with the median step). Device time changes the end displacement by <= 2 m in every record and version tested: not a significant error source.
 
 **B. Model-assumption problems handled**
-- Initial tilt: the first-quaternion tilt was replaced by the start-candidate accelerometer mean (INS1). The change is small in angle (0.4-1.1 deg in D2 and G4_1616) but large in result because gyro-only 3D integration amplifies tilt: D2 A1 2794 -> 1340 m, z 21.7 -> 1.2 m; for G4_1613 the first quaternion is 14.8 deg off the measured gravity direction and 31353 -> 6496 m. Raw/A1 runs of a record use the same rule on their own accelerations (not a common initial attitude; the two differ by 0.3 deg in D2).
-- Initial velocity zero: sensitivity +-0.1 m/s changes the D2 device-attitude end distance by <= 16 m (`results/D2/sensitivity.csv`). Not the main drift source; the zero itself is still an assumption.
-- Static-window gyro bias (INS1g, extra calibration, separate from A1): improves the gyro-only tilt consistency with the device attitude in G4_1613 (6.0 -> 3.2 deg mean) and G4_1616 (5.3 -> 1.3), not in G4_1620 (5.9 -> 5.8) and not in D2 (A1: 0.9 -> 6.4; raw 5.7 -> 6.4); end displacements move in both directions. Not adopted as a correction.
-- ZUPT and retrospective constant residual are hypothesis-assisted experiments from IMU-only rest candidates. ZUPT changes the end distance by 4-5% in D2 (400 -> 379 m, 507 -> 486 m) and by 15-17% in G4_1616/G4_1620 (102 -> 86, 333 -> 285 m), because the candidates are at the start/end only; in G4_1613 it halves it (4476 -> 2150 m) because the 7 s start candidate stops the false acceleration created by the wrong initial quaternion tilt, not because the drift of the walk is corrected. The retrospective version lowers D2 to 221 m (raw) and 267 m (A1) and Group4 to 80, 146, 2036 m, but the zero end velocity is forced, and the horizontal constant-residual assumption was contradicted earlier by D2 rest residuals (start vs end directions differ). Not a validation.
+- Initial tilt from the start candidate instead of the first quaternion (INS1). With A1: D2 2794 -> 1340 m (z 21.7 -> 1.2), G4_1613 37717 -> 835, G4_1616 2836 -> 1699, G4_1620 5762 -> 1825 m. The angle change is small in D2/G4_1616 (0.4-1.1 deg) and large in G4_1613 (14.8 deg); the result is sensitive because gyro-only 3D integration amplifies tilt. Raw and A1 runs use the same rule on their own accelerations (not a common initial attitude; they differ by 0.3 deg in D2).
+- Initial velocity zero: +-0.1 m/s changes the D2 device-attitude end distance by <= 16 m (`results/D2/sensitivity.csv`); not the main drift source; the zero is still an assumption.
+- Static-window gyro bias (INS1g, extra, separate from A1): with raw data it helps the tilt consistency in G4_1613 and G4_1616 only; on top of A1 it is worse in every record (mean tilt difference 6.4 / 3.0 / 1.1 / 5.8 deg vs 0.9 / 1.5 / 0.8 / 0.8 deg with A1 alone). Not adopted; the short rest candidates do not give a reliable bias.
+- ZUPT and retrospective constant residual (IMU-only candidates, hypothesis-assisted): with A1, ZUPT D2 507 -> 486, G4_1613 4593 -> 2291, G4_1616 191 -> 157, G4_1620 447 -> 433 m; the G4_1613 change comes from the long start candidate stopping the false acceleration of the wrong initial tilt. Retrospective with A1: 267, 2203, 233, 282 m (worse than the unconstrained 191 m in G4_1616). The end velocity is forced to zero, so this is not a validation, and the horizontal constant-residual assumption was contradicted by D2 rest residuals.
 
 **C. Remaining limits with experimental support**
-- Gyro-only 3D attitude differs from the device attitude by 0.9-6.3 deg on average (D2 raw 5.7-6.0, A1 0.9-1.5; Group4 INS1 5.3-6.0; INS0 of G4_1613 12.1) and produces end displacements of 1.3-31 km; with the device attitude the displacements are 100-500 m (G4_1613: 4476 m).
-- Device-attitude integration still ends 100-500 m from the start. Horizontal residual specific force in the rest candidates is 0.007-0.13 m/s^2 excluding the G4_1613 start candidate (0.5 b T^2 over 165 s: 90-1800 m), different in start and end candidates; the velocity error builds up during walking rather than as a ramp (D2, earlier round).
-- Vertical: the raw z residual (+0.010 to +0.016 m/s^2) gives 159-187 m vertical displacement of the device-attitude version in every raw record; A1 removes it in D2 (158.7 -> 4.7 m); Group4 has no verified calibration (A1 not applied).
-- G4_1613: the device quaternion is inconsistent with the measured gravity for about 20 s at the start (10.9 deg in the start candidate), so every device-attitude version of this record inherits an initial tilt error (INS_A 4476 m vs 102 m / 333 m for the other two).
-- Rest candidates: 1.5-6.4 s long at the end (G4_1620 1.5 s, D2 6.4 s); window thresholds change them (`rest_window_sensitivity.csv`).
+- Gyro-only 3D with A1 still ends 835-1825 m from the start (mean tilt difference to the device attitude 0.8-1.5 deg; 0.5 b T^2 of a 0.1 m/s^2 error over 170 s is 1400 m). With the device attitude: 191-507 m (G4_1613: 4593 m).
+- Horizontal residual specific force in the rest candidates after A1 is 0.019-0.137 m/s^2 (excluding the G4_1613 start candidate, 1.86), different in start and end candidates.
+- G4_1613 starts with a device quaternion inconsistent with the measured gravity (10.9 deg in the start candidate, about 20 s to recover): every device-attitude version of this record inherits that tilt error (INS_A 4593 m vs 191 and 447 m).
+- Median speeds are implausible for walking in several versions (D2 INS_A with A1 3.9 m/s, G4_1620 3.6 m/s); G4_1616 with A1 gives 1.5 m/s. Plausibility is not a proof.
+- Rest candidates: 1.5-6.4 s long at the end; thresholds change them (`rest_window_sensitivity.csv`).
 
 **D. Not verified (guesses)**
-- Cause of the velocity-error build-up during walking (dynamic-acceleration effects on the device attitude, step-induced rectification, sensor sample timing) was not tested.
-- Whether the rest candidates are really at zero velocity; whether the start of each record is at rest.
-- Whether the Group4 IMU is the Group14 unit; whether the device quaternion of G4_1613 had not converged (cause of the 10.9 deg mismatch).
-- Device yaw as a heading reference: in D2 its total change (-32.9 deg) differs from the A1-calibrated gyro (-2.1 deg) by 31 deg and matches the raw gyro only by coincidence (the raw gyro integral with the device tilt gives -28.4 deg); in the D2 end candidate the device yaw drifts opposite to the raw gyro z. No independent heading reference exists.
+- That Group4 is the Group14 device (user statement) and that A1 parameters stay valid across sessions (the end-candidate gyro z after A1 is +0.010 to +0.022 rad/s in Group4).
+- Cause of the velocity-error build-up during walking; whether the rest candidates are at zero velocity; whether each record starts at rest; whether the G4_1613 quaternion had not converged.
+- Device yaw as a heading reference: total change D2 -32.9, G4_1613 -48.7, G4_1616 -18.4, G4_1620 -10.3 deg versus -2.1/+4.5/+3.9/+7.7 deg from the A1 gyro; in D2 it matches the raw gyro only by coincidence (raw integral with device tilt: -28.4 deg) and drifts opposite to the raw gyro in the end candidate. No independent heading reference exists.
 - Route closure, equal start/end heading and height: not assumed, not known.
 
 ## Tests (production functions; non-zero exit code on failure)
-`python scripts/test_imucore.py` -> 35 of 35 pass (`results/test_results.csv`): static, tilted static, constant velocity/acceleration with irregular dt, tilted known rotations (25/20/85 deg), three-axis known angular velocity, circle, stop-go, ZUPT, bias estimation, calibration formula, device-time matching and error cases (missing/duplicate/non-increasing), IMU-only rest candidates (end, middle, none), and regression of CV0/ACC0/INS0 against the earlier baseline trajectories E1/E3/E5 (max difference < 1e-6 m).
+`python scripts/test_imucore.py` -> 35 of 35 pass (`results/test_results.csv`): static, tilted static, constant velocity/acceleration with irregular dt, tilted known rotations (25/20/85 deg), three-axis known angular velocity, circle, stop-go, ZUPT, bias estimation, calibration formula, device-time matching and error cases, IMU-only rest candidates (end, middle, none), and regression of CV0/ACC0/INS0 against the earlier baseline trajectories E1/E3/E5 (max difference < 1e-6 m).
 
 ## Reproduce
 ```bash
@@ -305,4 +337,4 @@ python scripts/test_imucore.py               # tests, exit code != 0 on failure
 for r in D2 G4_1613 G4_1616 G4_1620; do python scripts/run_record.py $r; done
 python scripts/make_comparison.py && python scripts/finalize_readme.py
 ```
-Files: `results/<record>/metrics.csv` (all versions), `traj/` (10 Hz trajectories), `windows.csv`, `init_tilt.csv`, `rest_window_residuals.csv`, `gyro_residual_bias.csv`, `sensitivity.csv`, `time_base.csv`, `tilt_difference_timeseries.csv`; `results/comparison/overview_table.csv` (all records and versions); figures `results/comparison/<record>/Fig01-Fig13`.
+Files: `results/<record>/metrics.csv` (all versions), `traj/` (10 Hz trajectories), `windows.csv`, `init_tilt.csv`, `rest_window_residuals.csv`, `gyro_residual_bias.csv`, `sensitivity.csv`, `time_base.csv`, `tilt_difference_timeseries.csv`; `results/comparison/overview_table.csv` (all records and versions); figures `results/comparison/<record>/Fig01-Fig13`. The earlier deliverables (`experiments/`, `experiments_extension/`) are the "before" records and are unchanged.

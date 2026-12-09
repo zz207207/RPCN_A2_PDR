@@ -2,3 +2,6 @@ record,calibration,window,start_s,end_s,gyro_mean_x,gyro_mean_y,gyro_mean_z
 G4_1620,raw,start,0.5,3.63,-0.01125,0.00261,-0.00363
 G4_1620,raw,end,171.74,173.24,-0.00874,-0.00475,0.01883
 G4_1620,raw,used for INS1g (all strict rest windows),,,-0.01043,0.00021,0.00369
+G4_1620,A1,start,0.5,3.63,-0.00622,0.00298,-0.00076
+G4_1620,A1,end,171.74,173.24,-0.00371,-0.00438,0.0217
+G4_1620,A1,used for INS1g (all strict rest windows),,,-0.0054,0.00058,0.00656
