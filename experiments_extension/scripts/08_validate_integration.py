@@ -113,6 +113,32 @@ cols = {"ax": "field.linear_acceleration.x", "ay": "field.linear_acceleration.y"
 check("9 extraction: six channels equal ROS CSV columns", 0.0, max(np.abs(raw[c].to_numpy() - ros[v].to_numpy()).max() for c, v in cols.items()), 1e-12, "tolerance = 1 ulp of CSV float parsing")
 check("9 extraction: time_s = (stamp - stamp0)/1e9", 0.0, np.abs(raw["time_s"].to_numpy() - (ros["field.header.stamp"].to_numpy() - ros["field.header.stamp"][0]) / 1e9).max(), 1e-12)
 
+# 10. retrospective bias estimation recovers a KNOWN constant bias and removes it (static device, synthetic)
+m12 = importlib.import_module("12_retrospective_bias")
+Ns = 3000
+dts = dt_all[:Ns - 1]
+ts = np.concatenate([[0.0], np.cumsum(dts)])
+R_id = np.tile(I3, (Ns, 1, 1))
+b_true = np.array([0.02, -0.03, 0.01])
+f_s = np.tile([0.0, 0.0, g], (Ns, 1)) + 0.0
+p_u, v_u, _ = m6.integrate_with_attitude(dts, f_s, R_id, bias_world=-b_true)   # a_world = +b_true (a residual of +b_true)
+check("10 constant world residual: uncorrected position = 0.5 b t^2", 0.5 * b_true * ts[-1] ** 2, p_u[-1], 1e-9)
+win = ts > ts[-1] - 5.0                                                         # 'end window' = last 5 s
+b_est = m12.estimate_bias_world(ts, v_u, win)
+check("10 world-frame bias estimated from end window", b_true, b_est, 1e-9)
+p_c, v_c, _ = m6.integrate_with_attitude(dts, f_s, R_id, bias_world=b_est - b_true)  # remove estimate from the biased data
+check("10 re-integration with the estimate: position back to 0", np.zeros(3), p_c[-1], 1e-9)
+# body-frame bias with a rotating device (yaw rate 0.05 rad/s): M(t) b is recovered
+R_rot = Rotation.from_euler("z", 0.05 * ts).as_matrix()
+b_body_true = np.array([0.03, -0.02, 0.01])
+f_b = np.tile([0.0, 0.0, g], (Ns, 1)) + b_body_true
+p_b, v_b, _ = m6.integrate_with_attitude(dts, f_b, R_rot)
+Mb = np.zeros((Ns, 3, 3))
+for k in range(Ns - 1):
+    Mb[k + 1] = Mb[k] + R_rot[k] * dts[k]
+b_est_b, cond_b = m12.estimate_bias_body(ts, v_b, Mb, win)
+check("10 body-frame bias recovered with rotating device", b_body_true, b_est_b, 1e-9, "cond(M) = %.1f" % cond_b)
+
 res = pd.DataFrame(rows, columns=["test", "expected", "got", "max_abs_error", "tolerance", "result", "note"])
 res.to_csv("results/validation/validation_tests.csv", index=False)
 pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 60)

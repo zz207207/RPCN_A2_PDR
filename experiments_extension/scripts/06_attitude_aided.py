@@ -14,15 +14,17 @@ from scipy.spatial.transform import Rotation
 g_world = np.array([0.0, 0.0, -9.81255])   # m/s^2, same value as 03_integrate_imu.py
 
 
-def integrate_with_attitude(dt, f_body, R_seq, v0=(0.0, 0.0, 0.0), zupt_mask=None):
+def integrate_with_attitude(dt, f_body, R_seq, v0=(0.0, 0.0, 0.0), zupt_mask=None, bias_world=(0.0, 0.0, 0.0), bias_body=(0.0, 0.0, 0.0)):
     # R_seq[k]: body -> gravity-aligned frame at sample k.  zupt_mask[k] True: velocity is set to 0 (see 07_zupt.py).
+    # bias_world: constant residual acceleration subtracted after gravity compensation (m/s^2, world frame);
+    # bias_body: constant accelerometer bias subtracted from f_body before rotation (m/s^2). Both default to 0 (no correction).
     n = len(dt) + 1
     p = np.zeros((n, 3))
     v = np.zeros((n, 3))
     v[0] = v0
     v_before_reset = np.full((n, 3), np.nan)    # velocity just before a zero-velocity reset (diagnostic)
     for k in range(n - 1):
-        a_world = R_seq[k] @ f_body[k] + g_world            # rotate to navigation frame, remove gravity
+        a_world = R_seq[k] @ (f_body[k] - bias_body) + g_world - bias_world   # rotate to navigation frame, remove gravity (and bias)
         if zupt_mask is not None and zupt_mask[k]:
             v_before_reset[k] = v[k]
             v[k] = 0.0                                        # zero-velocity update

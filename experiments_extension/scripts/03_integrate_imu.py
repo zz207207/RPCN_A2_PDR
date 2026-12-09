@@ -2,6 +2,7 @@
 # Frames: b = current IMU body frame, 0 = first IMU frame, w = gravity-aligned navigation frame.
 # Time: dt[k] = (timestamp_ns[k+1] - timestamp_ns[k]) / 1e9 from the IMU header stamps.
 # N samples -> N-1 intervals -> N output states (state 0 = first IMU sample).
+import os
 import numpy as np
 import pandas as pd
 from scipy.spatial.transform import Rotation
@@ -75,6 +76,7 @@ if __name__ == "__main__":   # lets 08_validate_integration.py import the three 
     print("device first quaternion:", q0)
     print("initial roll %.3f deg, pitch %.3f deg, heading set to 0 (device yaw was %.2f deg)" % (np.degrees(roll0), np.degrees(pitch0), np.degrees(yaw0)))
 
+    os.makedirs(f"results/{dataset}", exist_ok=True)
     experiments = [("E1_2D_CV_raw", "raw"), ("E2_2D_CV_calibrated", "calibrated"),
                    ("E3_2D_ACC_raw", "raw"), ("E4_2D_ACC_calibrated", "calibrated"),
                    ("E5_3D_INS_raw", "raw"), ("E6_3D_INS_calibrated", "calibrated")]

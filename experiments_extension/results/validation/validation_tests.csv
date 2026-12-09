@@ -25,3 +25,7 @@ test,expected,got,max_abs_error,tolerance,result,note
 9 extraction: bag recording time is NOT used,[1.],[1.],0.00e+00,0e+00,PASS,
 9 extraction: six channels equal ROS CSV columns,[0.],[4.440892e-16],4.44e-16,1e-12,PASS,tolerance = 1 ulp of CSV float parsing
 9 extraction: time_s = (stamp - stamp0)/1e9,[0.],[0.],0.00e+00,1e-12,PASS,
+10 constant world residual: uncorrected position = 0.5 b t^2,[  8.993774 -13.49066    4.496887],[  8.993774 -13.49066    4.496887],8.17e-14,1e-09,PASS,
+10 world-frame bias estimated from end window,[ 0.02 -0.03  0.01],[ 0.02 -0.03  0.01],6.25e-17,1e-09,PASS,
+10 re-integration with the estimate: position back to 0,[0. 0. 0.],[-2.808308e-14  2.028222e-14 -1.404154e-14],2.81e-14,1e-09,PASS,
+10 body-frame bias recovered with rotating device,[ 0.03 -0.02  0.01],[ 0.03 -0.02  0.01],4.86e-16,1e-09,PASS,cond(M) = 1.1
