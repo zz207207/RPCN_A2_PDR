@@ -109,6 +109,26 @@ T = ["# Corrected models as the new baseline (D2 + Group4, raw and A1-calibrated
      "| 3D-INS aided (INS_A), shown beside INS1 | device attitude every sample | uses the device quaternion (an internal fusion output, not truth) |\n",
      "No independent reference trajectory exists: end distances are estimated displacements, not localisation errors; no ATE/RPE; the route is not assumed closed; initial velocity 0 is an assumption. Details, all other versions (ZUPT, retrospective, device time, extra gyro bias), tests and the A-D classification of fixes and limits are in `../comparison/README.md`.\n",
      "## Summary table (corrected baseline, with the original in brackets)\n", md(tab) + "\n"]
+full = pd.read_csv("results/comparison/metrics_full.csv")
+cmp_ = pd.read_csv("results/comparison/calibration_comparison_full.csv")
+sel = full[full.key.isin(["CV1", "ACC1", "INS1", "INS_A"])].copy()
+mt = sel[["record", "key", "calibration", "D_xy_m", "heading_closure_deg", "total_heading_change_deg", "D_z_m", "static_velocity_RMSE_mps", "static_horizontal_drift_m"]].copy()
+for c_ in ["D_xy_m", "heading_closure_deg", "total_heading_change_deg", "static_velocity_RMSE_mps", "static_horizontal_drift_m"]:
+    mt[c_] = pd.to_numeric(mt[c_], errors="coerce").round(2)
+mt["D_z_m"] = mt["D_z_m"].apply(lambda v: round(float(v), 2) if str(v).replace(".", "", 1).replace("-", "", 1).isdigit() else v)
+mt.columns = ["record", "model", "calib", "D_xy [m]", "heading closure [deg]", "total heading change [deg]", "D_z [m]", "rest-candidate speed RMSE [m/s]", "rest-candidate horizontal drift [m]"]
+red = cmp_[(cmp_.metric == "D_xy_m") & cmp_.key.isin(["CV1", "ACC1", "INS1", "INS_A"])][["record", "key", "raw", "A1", "absolute_reduction (raw - A1; negative = worse with A1)"]].copy()
+for c_ in ["raw", "A1", "absolute_reduction (raw - A1; negative = worse with A1)"]:
+    red[c_] = red[c_].astype(float).round(1)
+red.columns = ["record", "model", "D_xy raw [m]", "D_xy A1 [m]", "raw - A1 [m] (negative = worse with A1)"]
+T.append("## Metrics of the assignment plan (corrected baseline)\n")
+T.append("Computed for every version of every record in `../comparison/metrics_full.csv` (120 rows) and `../comparison/calibration_comparison_full.csv` (raw vs A1, 480 rows). "
+         "D_xy, heading closure and D_z are **estimated end-point displacements**, not closure errors: route closure and equal start/end heading and height are unconfirmed. "
+         "Turn RMSE is N/A (no confirmed turns; no turn reference). Rest-candidate metrics use the IMU-only rest candidates (hypothesis, unconfirmed); for the 2D-CV the rest speed is the fixed 1 m/s by assumption, not a calibration failure. "
+         "improvement_percent is N/A everywhere because the references are unconfirmed; absolute differences keep their sign (negative = worse with A1). No ATE/RPE.\n")
+T.append(md(mt) + "\n")
+T.append("### Calibration comparison: D_xy, raw minus A1\n")
+T.append(md(red) + "\n")
 for rec in records:
     T.append(f"## {records[rec]}\n")
     for n in "ABCD":
