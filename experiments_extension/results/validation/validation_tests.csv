@@ -1,0 +1,27 @@
+test,expected,got,max_abs_error,tolerance,result,note
+"1 static level, 3D-INS: position",[0. 0. 0.],[0. 0. 0.],0.00e+00,1e-09,PASS,
+"1 static level, 3D-INS: velocity",[0. 0. 0.],[0. 0. 0.],0.00e+00,1e-09,PASS,
+"2 const accel, 3D-INS: x = a T^2/2",[24.999  0.     0.   ],[24.999  0.     0.   ],1.78e-14,1e-09,PASS,
+"2 const accel, 3D-INS: vx = a T",[4.9999 0.     0.    ],[4.9999 0.     0.    ],4.44e-15,1e-09,PASS,
+"2 const accel, 2D-ACC: x = a T^2/2",[24.999  0.   ],[24.999  0.   ],1.78e-14,1e-09,PASS,
+"3 const velocity, attitude-aided: x = v T",[9.9998 0.     0.    ],[9.9998 0.     0.    ],8.88e-15,1e-09,PASS,
+"3 const velocity, 2D-CV: x = 1 m/s * T",[9.9998 0.    ],[9.9998 0.    ],8.88e-15,1e-09,PASS,
+"4 tilted static, 3D-INS: position",[0. 0. 0.],[ 7.905512e-17 -8.507421e-16  0.000000e+00],8.51e-16,1e-06,PASS,
+"4 tilted static, 2D-ACC (limitation): |p| = 0.5 |a_xy| T^2 (false motion, not zero)",[95.032103],[95.032103],4.26e-14,1e-09,PASS,tilt of 11 deg -> 95.0 m of false horizontal displacement in 10.0 s
+"5 constant rotation vector, 3D: R = Exp(w T)","[ 0.301306 -0.883872 -0.35775   0.543045  0.467459 -0.697556  0.783783
+  0.015903  0.620831]","[ 0.301306 -0.883872 -0.35775   0.543045  0.467459 -0.697556  0.783783
+  0.015903  0.620831]",2.55e-15,1e-10,PASS,
+"5 gz = 0.1 rad/s, 3D heading = 0.1 T",[0.99998],[0.99998],1.33e-15,1e-10,PASS,
+"5 gz = 0.1 rad/s, 2D heading = 0.1 T",[0.99998],[0.99998],4.44e-16,1e-10,PASS,
+"6 circle, attitude-aided: return to start after one turn",[0. 0. 0.],[-1.847836e-03  3.141610e-02 -5.064019e-13],3.14e-02,1e-01,PASS,"left-endpoint rule, discretization error"
+"6 circle, 2D-CV: return to start after one turn",[0. 0.],[-1.853072e-03  1.098237e-06],1.85e-03,1e-01,PASS,"left-endpoint rule, discretization error"
+7 ZUPT block: position unchanged inside block,[3.998808 0.       0.      ],[3.998808 0.       0.      ],0.00e+00,1e-12,PASS,
+7 ZUPT block: velocity before reset = a t,[1.999702 0.       0.      ],[1.999702 0.       0.      ],2.44e-15,1e-09,PASS,
+"8 calibration formula, 5 samples x 6 axes",[0.],[1.776357e-15],1.78e-15,1e-12,PASS,
+8 timestamps/time_s unchanged by calibration,[0.],[0.],0.00e+00,0e+00,PASS,
+8 units: accel at quiet end ~ 9.8 m/s^2 (not g or mg),[9.81],[9.823538],1.35e-02,5e-02,PASS,
+8 units: gz in rad/s (a ~90 deg turn integrates to ~80 deg; deg/s would give ~1 deg),[80.],[78.331927],1.67e+00,2e+01,PASS,"candidate turn T3, not a reference"
+9 extraction: timestamp_ns == header.stamp,[0.],[0.],0.00e+00,0e+00,PASS,
+9 extraction: bag recording time is NOT used,[1.],[1.],0.00e+00,0e+00,PASS,
+9 extraction: six channels equal ROS CSV columns,[0.],[4.440892e-16],4.44e-16,1e-12,PASS,tolerance = 1 ulp of CSV float parsing
+9 extraction: time_s = (stamp - stamp0)/1e9,[0.],[0.],0.00e+00,1e-12,PASS,

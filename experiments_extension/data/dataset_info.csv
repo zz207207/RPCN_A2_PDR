@@ -1,0 +1,4 @@
+dataset,bag_name,collector,imu_available,sample_count,duration_s,mean_dt_s,sampling_rate_hz,notes
+D1,_202611301634.46.bag,Male group member,False,0,N/A,N/A,N/A,"rosbag info: no /imu/* or sensor_msgs/Imu topic (only scan0-2, usb_cam, diagnostics, tf_static, rosout); bag duration 217 s; unavailable"
+D2,_202611301638.46.bag,Male group member,True,16367,163.657,0.010000,100.002,"/imu/data sensor_msgs/Imu frame imu_link; no missing/non-finite/duplicate/non-increasing stamps; dt min 4.28 ms max 15.26 ms; not collected by the report author - route shape, stops and turns unconfirmed"
+D3,_202611301703.04.bag,Female group member,False,0,N/A,N/A,N/A,"rosbag info: no /imu/* or sensor_msgs/Imu topic (only scan0-2, usb_cam, diagnostics, tf_static, rosout); bag duration 308 s; unavailable; pre-planned main case cannot be used"

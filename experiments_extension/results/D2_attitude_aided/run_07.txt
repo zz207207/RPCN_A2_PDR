@@ -1,0 +1,16 @@
+  candidate_id  start_s    end_s  duration_s  std_acc_norm_mps2  mean_gyro_norm_radps  mean_acc_norm_mps2                   status                                                             note
+0           C1  156.767  162.666       5.899           0.059475              0.032708            9.826696  candidate (unconfirmed)  IMU quiet by fixed rule on raw data; zero velocity not verified
+reference, non-quiet windows: median std|a| 0.507 m/s^2, median mean|w| 0.163 rad/s
+   A_STD  W_MEAN  n_intervals  total_duration_s           intervals_s
+0   0.15    0.06            1              4.54           158.1-162.7
+1   0.15    0.08            1              5.90           156.8-162.7
+2   0.15    0.12            2              8.26  3.0-4.2; 155.6-162.7
+3   0.20    0.06            1              4.54           158.1-162.7
+4   0.20    0.08            1              5.90           156.8-162.7
+5   0.20    0.12            2              8.82  2.5-4.2; 155.6-162.7
+6   0.30    0.06            1              4.54           158.1-162.7
+7   0.30    0.08            1              5.90           156.8-162.7
+8   0.30    0.12            2             10.29  1.0-4.2; 155.6-162.7
+ZUPT samples: 590 of 16367 (5.9 s)
+Z1_ATT_ZUPT_raw end x,y,z = -88.76, 368.49, 145.20 m | speed before reset at block starts [m/s]: ['4.15']
+Z2_ATT_ZUPT_calibrated end x,y,z = -42.68, 484.11, 4.17 m | speed before reset at block starts [m/s]: ['3.55']

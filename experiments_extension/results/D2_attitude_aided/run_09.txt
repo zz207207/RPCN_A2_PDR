@@ -1,0 +1,17 @@
+                            run     group  horizontal_end_displacement_m  vertical_end_displacement_m  horizontal_displacement_at_C1_start_m  horizontal_speed_at_C1_start_mps  max_horizontal_speed_mps  total_heading_change_deg
+0                 E3 2D-ACC raw  baseline                         527.99                          NaN                                 466.16                              9.16                     10.65                    -27.10
+1          E4 2D-ACC calibrated  baseline                         718.18                          NaN                                 667.82                              8.64                     11.06                     -0.19
+2                 E5 3D-INS raw  baseline                        8275.34                       683.80                                7372.57                            133.49                    133.61                    -27.51
+3          E6 3D-INS calibrated  baseline                        2794.06                        21.70                                2543.45                             35.70                     37.06                     -1.22
+4         A1 attitude-aided raw     aided                         399.53                       158.68                                 379.06                              3.69                      4.05                    -32.87
+5  A2 attitude-aided calibrated     aided                         506.91                         4.66                                 486.04                              3.55                      5.24                    -32.87
+6           Z1 aided + ZUPT raw      zupt                         379.03                       145.20                                 379.06                              0.00                      4.05                    -32.87
+7    Z2 aided + ZUPT calibrated      zupt                         485.99                         4.17                                 486.04                              0.00                      5.24                    -32.87
+C1 start (quiet candidate, unconfirmed): 156.8 s. Speeds there are meaningful as velocity error ONLY if the device is really at rest.
+T = 163.7 s
+                                   window       accel  horizontal_residual_mps2  vertical_residual_mps2  0.5*b_h*T^2_m  0.5*b_v*T^2_m  equivalent_tilt_error_deg
+0  start 0-3 s (not a detected candidate)         raw                     0.049                   0.009        661.613        123.817                      0.288
+1  start 0-3 s (not a detected candidate)  calibrated                     0.030                  -0.001        407.928          7.390                      0.178
+2                        C1 156.8-162.7 s         raw                     0.069                   0.012        917.558        164.060                      0.400
+3                        C1 156.8-162.7 s  calibrated                     0.112                   0.001       1504.615         14.184                      0.656
+figures saved

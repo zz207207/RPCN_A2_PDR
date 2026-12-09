@@ -1,0 +1,26 @@
+                                                                                    test max_abs_error tolerance result                                                                 note
+0                                                       1 static level, 3D-INS: position      0.00e+00     1e-09   PASS                                                                     
+1                                                       1 static level, 3D-INS: velocity      0.00e+00     1e-09   PASS                                                                     
+2                                                     2 const accel, 3D-INS: x = a T^2/2      1.78e-14     1e-09   PASS                                                                     
+3                                                        2 const accel, 3D-INS: vx = a T      4.44e-15     1e-09   PASS                                                                     
+4                                                     2 const accel, 2D-ACC: x = a T^2/2      1.78e-14     1e-09   PASS                                                                     
+5                                              3 const velocity, attitude-aided: x = v T      8.88e-15     1e-09   PASS                                                                     
+6                                                 3 const velocity, 2D-CV: x = 1 m/s * T      8.88e-15     1e-09   PASS                                                                     
+7                                                      4 tilted static, 3D-INS: position      8.51e-16     1e-06   PASS                                                                     
+8    4 tilted static, 2D-ACC (limitation): |p| = 0.5 |a_xy| T^2 (false motion, not zero)      4.26e-14     1e-09   PASS  tilt of 11 deg -> 95.0 m of false horizontal displacement in 10.0 s
+9                                           5 constant rotation vector, 3D: R = Exp(w T)      2.55e-15     1e-10   PASS                                                                     
+10                                                  5 gz = 0.1 rad/s, 3D heading = 0.1 T      1.33e-15     1e-10   PASS                                                                     
+11                                                  5 gz = 0.1 rad/s, 2D heading = 0.1 T      4.44e-16     1e-10   PASS                                                                     
+12                              6 circle, attitude-aided: return to start after one turn      3.14e-02     1e-01   PASS                             left-endpoint rule, discretization error
+13                                       6 circle, 2D-CV: return to start after one turn      1.85e-03     1e-01   PASS                             left-endpoint rule, discretization error
+14                                         7 ZUPT block: position unchanged inside block      0.00e+00     1e-12   PASS                                                                     
+15                                             7 ZUPT block: velocity before reset = a t      2.44e-15     1e-09   PASS                                                                     
+16                                             8 calibration formula, 5 samples x 6 axes      1.78e-15     1e-12   PASS                                                                     
+17                                          8 timestamps/time_s unchanged by calibration      0.00e+00     0e+00   PASS                                                                     
+18                                 8 units: accel at quiet end ~ 9.8 m/s^2 (not g or mg)      1.35e-02     5e-02   PASS                                                                     
+19  8 units: gz in rad/s (a ~90 deg turn integrates to ~80 deg; deg/s would give ~1 deg)      1.67e+00     2e+01   PASS                                   candidate turn T3, not a reference
+20                                            9 extraction: timestamp_ns == header.stamp      0.00e+00     0e+00   PASS                                                                     
+21                                          9 extraction: bag recording time is NOT used      0.00e+00     0e+00   PASS                                                                     
+22                                      9 extraction: six channels equal ROS CSV columns      4.44e-16     1e-12   PASS                               tolerance = 1 ulp of CSV float parsing
+23                                           9 extraction: time_s = (stamp - stamp0)/1e9      0.00e+00     1e-12   PASS                                                                     
+FAILED: 0 of 24

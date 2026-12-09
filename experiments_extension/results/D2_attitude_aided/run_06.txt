@@ -1,0 +1,16 @@
+                                 check                   value                                                                   note
+0                     quaternion order           x,y,z,w (ROS)          field names orientation.x/y/z/w; scipy from_quat uses x,y,z,w
+1              quaternion norm min/max   0.9999996 / 1.0000002                                                        unit quaternion
+2                       time alignment            same message  orientation, gyro and accel are fields of one sensor_msgs/Imu message
+3  corr(gyro, rate from R^-1 R') x,y,z       0.997 0.998 0.998                 high -> R(q) is body->world (rotation about body axes)
+4  corr(gyro, rate from R' R^-1) x,y,z      -0.007 0.035 0.998                          x,y ~0 -> world->body interpretation rejected
+5             mean R f, raw, 0.0-3.0 s  [-0.04   0.029  9.822]     |.| = 9.8219 vs g = 9.81255; gravity sign: +Z up in specific force
+6      mean R f, calibrated, 0.0-3.0 s  [-0.015 -0.027  9.812]     |.| = 9.8120 vs g = 9.81255; gravity sign: +Z up in specific force
+7         mean R f, raw, 158.0-163.6 s  [ 0.051 -0.042  9.824]     |.| = 9.8240 vs g = 9.81255; gravity sign: +Z up in specific force
+8  mean R f, calibrated, 158.0-163.6 s  [ 0.041 -0.102  9.813]     |.| = 9.8134 vs g = 9.81255; gravity sign: +Z up in specific force
+9           device initial yaw removed              170.77 deg     world frame rotated about Z so initial heading = 0 (same as E5/E6)
+A1_ATT_raw end x,y,z = -79.48, 391.55, 158.68 m; horizontal end displacement 399.53 m
+A2_ATT_calibrated end x,y,z = -36.65, 505.58, 4.66 m; horizontal end displacement 506.91 m
+tilt difference gyro vs device at end: raw 2.3 deg, cal 1.0 deg
+heading difference at end: raw 5.4 deg, cal 31.7 deg
+total heading change [deg]: device -32.87 | gyro raw -27.51 | gyro calibrated -1.22

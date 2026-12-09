@@ -1,0 +1,2 @@
+candidate_id,start_s,end_s,duration_s,std_acc_norm_mps2,mean_gyro_norm_radps,mean_acc_norm_mps2,status,note
+C1,156.767,162.666,5.899,0.0594749450035145,0.032708485623847594,9.826695569606839,candidate (unconfirmed),IMU quiet by fixed rule on raw data; zero velocity not verified

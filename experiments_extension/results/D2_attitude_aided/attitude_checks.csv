@@ -1,0 +1,11 @@
+check,value,note
+quaternion order,"x,y,z,w (ROS)","field names orientation.x/y/z/w; scipy from_quat uses x,y,z,w"
+quaternion norm min/max,0.9999996 / 1.0000002,unit quaternion
+time alignment,same message,"orientation, gyro and accel are fields of one sensor_msgs/Imu message"
+"corr(gyro, rate from R^-1 R') x,y,z",0.997 0.998 0.998,high -> R(q) is body->world (rotation about body axes)
+"corr(gyro, rate from R' R^-1) x,y,z",-0.007 0.035 0.998,"x,y ~0 -> world->body interpretation rejected"
+"mean R f, raw, 0.0-3.0 s",[-0.04   0.029  9.822],|.| = 9.8219 vs g = 9.81255; gravity sign: +Z up in specific force
+"mean R f, calibrated, 0.0-3.0 s",[-0.015 -0.027  9.812],|.| = 9.8120 vs g = 9.81255; gravity sign: +Z up in specific force
+"mean R f, raw, 158.0-163.6 s",[ 0.051 -0.042  9.824],|.| = 9.8240 vs g = 9.81255; gravity sign: +Z up in specific force
+"mean R f, calibrated, 158.0-163.6 s",[ 0.041 -0.102  9.813],|.| = 9.8134 vs g = 9.81255; gravity sign: +Z up in specific force
+device initial yaw removed,170.77 deg,world frame rotated about Z so initial heading = 0 (same as E5/E6)
